@@ -154,7 +154,7 @@ export default function Portfolio() {
             <TimelineItem
               period="Feb 2025 - Present"
               role="Software Engineer — Stroaz Technologies"
-              location="Pune, Maharashtra, India"
+              location="Noida, Uttar Pradesh, India"
               bullets={[
                 "Back-end for SmoochBox: geolocation-based discovery & real-time order tracking.",
                 "Optimized REST APIs — 35% faster responses.",
