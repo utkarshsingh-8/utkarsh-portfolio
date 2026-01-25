@@ -152,8 +152,8 @@ export default function Portfolio() {
 
           <div className="mt-8 space-y-6">
             <TimelineItem
-              period="Feb 2025 - December 2025"
-              role="Software Engineer — Mindnerves Technology"
+              period="Feb 2025 - Present"
+              role="Software Engineer — Stroaz Technologies"
               location="Pune, Maharashtra, India"
               bullets={[
                 "Back-end for SmoochBox: geolocation-based discovery & real-time order tracking.",
