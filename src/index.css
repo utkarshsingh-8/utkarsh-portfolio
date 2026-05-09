@@ -1,3 +1,33 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@keyframes aurora-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(40px, -30px) scale(1.1); }
+}
+@keyframes aurora-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-50px, 40px) scale(1.15); }
+}
+@keyframes aurora-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, 50px) scale(0.9); }
+}
+@keyframes aurora-4 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-30px, -40px) scale(1.05); }
+}
+
+.aurora-blob-1 { animation: aurora-1 50s ease-in-out infinite; }
+.aurora-blob-2 { animation: aurora-2 55s ease-in-out infinite; animation-delay: -10s; }
+.aurora-blob-3 { animation: aurora-3 45s ease-in-out infinite; animation-delay: -20s; }
+.aurora-blob-4 { animation: aurora-4 60s ease-in-out infinite; animation-delay: -30s; }
+
+@media (max-width: 768px) {
+  .aurora-blob-1, .aurora-blob-2, .aurora-blob-3, .aurora-blob-4 { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob-1, .aurora-blob-2, .aurora-blob-3, .aurora-blob-4 { animation: none; }
+}

@@ -6,7 +6,7 @@
       <stop offset="1" stop-color="#0b1220"></stop>
     </linearGradient>
     <linearGradient id="g2" x1="0" x2="1">
-      <stop offset="0" stop-color="#6366f1"></stop>
+      <stop offset="0" stop-color="#10b981"></stop>
       <stop offset="1" stop-color="#06b6d4"></stop>
     </linearGradient>
     <filter id="blur" x="-20%" y="-20%" width="140%" height="140%">
@@ -38,7 +38,7 @@
     </text>
 
     <g transform="translate(30,280)">
-      <rect x="0" y="0" rx="10" ry="10" width="160" height="40" fill="#6366f1"></rect>
+      <rect x="0" y="0" rx="10" ry="10" width="160" height="40" fill="#10b981"></rect>
       <text x="20" y="26" font-family="Inter, Arial, sans-serif" font-size="16" fill="#fff">View Portfolio</text>
     </g>
   </g>
