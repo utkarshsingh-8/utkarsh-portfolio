@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { motion, useReducedMotion, useInView } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
 import ChatButton from './ChatButton';
+import Avatar from './Avatar';
 
 const Hero3D = lazy(() => import('./Hero3D'));
 const ChatPanel = lazy(() => import('./ChatPanel'));
@@ -24,7 +25,6 @@ function useMatchMedia(query) {
 
 
 const RESUME_URL = '/Utkarsh_Singh.pdf';
-const PROFILE_PHOTO = '/profile.jpg';
 
 export default function Portfolio() {
   const [scrolled, setScrolled] = useState(false);
@@ -54,8 +54,8 @@ export default function Portfolio() {
       <header className={`sticky top-0 z-30 transition-colors duration-300 ${scrolled ? 'bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border-b border-gray-200/60 dark:border-white/5' : ''}`}>
         <div className="max-w-6xl mx-auto p-6 flex items-center justify-between">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full overflow-hidden ring-2 ring-emerald-400">
-              <img src={PROFILE_PHOTO} alt="Utkarsh Singh" className="w-full h-full object-cover" />
+            <div className="w-12 h-12 rounded-full overflow-hidden ring-2 ring-emerald-400 shadow-lg shadow-emerald-500/20">
+              <Avatar className="w-full h-full" />
             </div>
             <div>
               <h1 className="text-xl font-semibold tracking-tight">Utkarsh Singh</h1>
@@ -242,8 +242,8 @@ export default function Portfolio() {
             approach={[
               "3-layer hybrid RAG: FAISS retrieval over MedCPT biomedical embeddings → BioMistral 7B as a domain-specific fact extractor → 6-model Groq fallback chain for graceful degradation",
               "Three role-isolated portals (Patient, Researcher, Clinician) with separate FAISS indices; Clinician portal grounded in 6 NCCN guideline PDFs",
-              "Fine-tuned BioMistral 7B with LoRA on a curated CAR-T corpus (PubMedQA, MedQA-USMLE, iCliniq + 41 synthetic Q&A pairs); eval_loss 1.026 → 1.014 via custom Trainer loop after diagnosing TRL/SFTTrainer incompatibilities",
-              "Built AutoResearch — autonomous hyperparameter-optimization agent that proposes, runs, and evaluates LoRA experiments end-to-end"
+              "Fine-tuned BioMistral 7B with LoRA on a curated CAR-T corpus (PubMedQA, MedQA-USMLE, iCliniq + 41 synthetic Q&A pairs); eval_loss 1.026 → 1.014 via custom Trainer loop after diagnosing TRL/SFTTrainer incompatibilities, on RTX PRO 6000 Blackwell (98GB VRAM)",
+              "Built AutoResearch — autonomous hyperparameter-optimization agent that proposes, runs, and evaluates LoRA experiments end-to-end with retry-aware JSON parsing and timeout handling"
             ]}
             stack={["Python", "PyTorch", "Transformers", "PEFT", "FAISS", "MedCPT", "BioMistral 7B", "LangChain", "Groq", "FastAPI", "Flask", "Redis", "CUDA"]}
             note="Production work — code not public, architecture details available on request."
@@ -293,18 +293,8 @@ export default function Portfolio() {
               location="Noida, India"
               bullets={[
                 "Building CAR-T AI Agent Platform — multi-portal medical AI system (Patient, Researcher, Clinician) with isolated FAISS indices and a 3-layer hybrid RAG pipeline.",
-                "Fine-tuned BioMistral 7B with LoRA on a curated CAR-T corpus; cut eval_loss 1.026 → 1.014 via custom Trainer loop.",
-                "Built AutoResearch — autonomous hyperparameter-optimization agent for LoRA fine-tuning experiments.",
-              ]}
-            />
-
-            <TimelineItem
-              period="Nov 2025 – Feb 2026"
-              role="AI Engineering Transition — Independent Learning"
-              location="Greater Noida, India"
-              bullets={[
-                "Built Hybrid RAG Service end-to-end (Python · FastAPI · LangChain · Pinecone · Ragas evals).",
-                "Deepened PyTorch and Transformers fundamentals before joining Cellogen as AI Engineer.",
+                "Fine-tuned BioMistral 7B with LoRA on a curated CAR-T corpus; cut eval_loss 1.026 → 1.014 via custom Trainer loop on RTX PRO 6000 Blackwell (98GB VRAM).",
+                "Built AutoResearch — autonomous hyperparameter-optimization agent for LoRA fine-tuning experiments with retry-aware JSON parsing and timeout handling.",
               ]}
             />
 
@@ -313,9 +303,9 @@ export default function Portfolio() {
               role="Software Engineer — MindNerves Technologies"
               location="Pune, India"
               bullets={[
-                "Back-end engineering for a US food-delivery platform — geolocation-based discovery, real-time order tracking.",
-                "Optimized REST APIs — 35% faster responses.",
-                "Integrated PostGIS geosearch for accurate delivery routing.",
+                "Shipped backend for SmoochBox (US food-delivery) — owned location-based restaurant discovery, cart, checkout, and real-time order tracking.",
+                "Cut p95 API latency 35% via Redis read-through caching, N+1 elimination, and composite Postgres indexes.",
+                "Built geolocation search with PostGIS + Redis GEO — discovery query time dropped from ~420ms to ~180ms across regions.",
               ]}
             />
 
@@ -324,9 +314,8 @@ export default function Portfolio() {
               role="Software Engineer — SVAM International Inc."
               location="Noida, India"
               bullets={[
-                "Back-end development for US-targeted mobile app.",
-                "Optimized DB queries and API responses — load times down 40%.",
-                "Fixed critical bugs raising app stability by 30%.",
+                "Built REST services on Node.js + Express + MongoDB for a US event-discovery platform (show listings, ticketing, venue management).",
+                "Reduced API response time 40% via query refactoring, compound indexes, and pagination on hot endpoints.",
               ]}
             />
           </div>
@@ -342,8 +331,8 @@ export default function Portfolio() {
             index={0}
             label="AI / ML"
             primary={["Python", "PyTorch", "RAG", "LangChain"]}
-            secondary={["Transformers", "PEFT", "LoRA", "OpenAI", "Pinecone", "FAISS", "Hugging Face", "BioMistral", "Groq"]}
-            tertiary={["MedCPT", "ChromaDB", "pgvector", "BM25", "Ragas", "LangSmith"]}
+            secondary={["Transformers", "PEFT", "LoRA", "BioMistral 7B", "Llama 3.3", "Qwen3-32B", "Claude", "GPT-4", "OpenAI", "Anthropic", "Groq", "Hugging Face"]}
+            tertiary={["FAISS", "Pinecone", "MedCPT", "ChromaDB", "pgvector", "BM25", "Ragas", "LangSmith", "GPT-OSS"]}
           />
           <SkillColumn
             index={1}
@@ -382,7 +371,7 @@ export default function Portfolio() {
 
               <div className="mt-4 flex gap-2">
                 <a href="https://github.com/utkarshsingh-8" target="_blank" rel="noreferrer" className="px-3 py-2 ring-1 ring-gray-100 rounded-md dark:ring-gray-700">GitHub</a>
-                <a href="https://www.linkedin.com/in/utkarsh-singh--" target="_blank" rel="noreferrer" className="px-3 py-2 ring-1 ring-gray-100 rounded-md dark:ring-gray-700">LinkedIn</a>
+                <a href="https://www.linkedin.com/in/utkarsh-singh80" target="_blank" rel="noreferrer" className="px-3 py-2 ring-1 ring-gray-100 rounded-md dark:ring-gray-700">LinkedIn</a>
               </div>
             </div>
           </motion.div>
