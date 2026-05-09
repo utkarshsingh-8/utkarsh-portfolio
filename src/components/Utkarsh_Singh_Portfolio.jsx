@@ -161,6 +161,8 @@ export default function Portfolio() {
         </AnimatePresence>
       </header>
 
+      <main>
+
       {/* HERO */}
       <section className="relative overflow-hidden">
         {/* Aurora */}
@@ -179,7 +181,7 @@ export default function Portfolio() {
               initial={reduce ? false : { y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: reduce ? 0 : 0.1, duration: 0.4 }}
-              className="flex items-center gap-2 text-xs font-mono tracking-widest text-emerald-400 mb-4"
+              className="flex items-center gap-2 text-xs font-mono tracking-widest text-emerald-700 dark:text-emerald-400 mb-4"
             >
               <span className="inline-block w-1 h-1 bg-emerald-400" aria-hidden="true" />
               AI ENGINEER · GREATER NOIDA
@@ -309,9 +311,9 @@ export default function Portfolio() {
 
       {/* Currently Shipping */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 md:py-16">
-        <div className="text-xs font-mono tracking-widest text-gray-500 dark:text-gray-400 mb-5 sm:mb-6">
+        <h3 className="text-xs font-mono tracking-widest text-gray-500 dark:text-gray-400 mb-5 sm:mb-6">
           CURRENTLY SHIPPING
-        </div>
+        </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <ShippingCard
@@ -551,6 +553,8 @@ export default function Portfolio() {
         </div>
       </section>
 
+      </main>
+
       <footer className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 text-center text-sm text-gray-500 dark:text-gray-400">
         © {new Date().getFullYear()} Utkarsh Singh
       </footer>
@@ -662,7 +666,7 @@ function ShippingCard({ label, title, desc, href }) {
   const reduce = useReducedMotion();
   const inner = (
     <>
-      <div className="text-xs font-mono tracking-widest text-emerald-500 mb-3">{label}</div>
+      <div className="text-xs font-mono tracking-widest text-emerald-700 dark:text-emerald-400 mb-3">{label}</div>
       <h4 className="font-semibold dark:text-gray-100">{title}</h4>
       <p className="text-sm text-gray-600 mt-2 dark:text-gray-400">{desc}</p>
     </>
@@ -726,11 +730,11 @@ function ProjectCard({ title, tagline, challenge, approach, stack, link, note, b
 
       <div className="mt-5 sm:mt-6 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         <div>
-          <h5 className="text-xs font-mono tracking-widest text-emerald-500 mb-2">CHALLENGE</h5>
+          <h5 className="text-xs font-mono tracking-widest text-emerald-700 dark:text-emerald-400 mb-2">CHALLENGE</h5>
           <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{challenge}</p>
         </div>
         <div>
-          <h5 className="text-xs font-mono tracking-widest text-emerald-500 mb-2">APPROACH</h5>
+          <h5 className="text-xs font-mono tracking-widest text-emerald-700 dark:text-emerald-400 mb-2">APPROACH</h5>
           <ul className="text-sm text-gray-600 dark:text-gray-300 space-y-2 leading-relaxed">
             {approach.map((b, i) => (
               <li key={i} className="flex gap-2">
@@ -768,7 +772,7 @@ function SkillColumn({ label, primary, secondary, tertiary, index = 0 }) {
       transition={{ delay: reduce ? 0 : index * 0.1, duration: 0.4, ease: "easeOut" }}
       className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-2xl p-5 sm:p-6 border border-gray-200/60 dark:border-white/10 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 hover:shadow-2xl hover:shadow-emerald-500/15 dark:hover:shadow-emerald-500/10 transition-[border-color,box-shadow,background-color] duration-300"
     >
-      <h4 className="text-xs font-mono tracking-widest text-emerald-500 mb-4 sm:mb-5">{label}</h4>
+      <h4 className="text-xs font-mono tracking-widest text-emerald-700 dark:text-emerald-400 mb-4 sm:mb-5">{label}</h4>
 
       <div className="flex flex-wrap gap-x-3 gap-y-2 text-base font-semibold dark:text-gray-100 mb-4">
         {primary.map((s) => <span key={s}>{s}</span>)}
