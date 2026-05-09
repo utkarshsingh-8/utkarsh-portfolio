@@ -1,6 +1,6 @@
 /* Utkarsh_Singh_Portfolio.jsx (patched with dark variants) */
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { motion, useReducedMotion, useInView } from 'framer-motion';
+import { motion, useReducedMotion, useInView, AnimatePresence } from 'framer-motion';
 import { SiGithub, SiLinkedin } from 'react-icons/si';
 import ThemeToggle from './ThemeToggle';
 import ChatButton from './ChatButton';
@@ -31,6 +31,7 @@ export default function Portfolio() {
   const [scrolled, setScrolled] = useState(false);
   const [chatOpened, setChatOpened] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isDesktop = useMatchMedia('(min-width: 768px)');
   const reduce = useReducedMotion();
 
@@ -50,21 +51,37 @@ export default function Portfolio() {
     return () => window.removeEventListener('open-chat', onOpen);
   }, []);
 
+  useEffect(() => {
+    if (isDesktop && mobileMenuOpen) setMobileMenuOpen(false);
+  }, [isDesktop, mobileMenuOpen]);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handler = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [mobileMenuOpen]);
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white text-gray-800 dark:from-gray-900 dark:to-black dark:text-gray-100 antialiased transition-colors duration-300">
       <header className={`sticky top-0 z-30 transition-colors duration-300 ${scrolled ? 'bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border-b border-gray-200/60 dark:border-white/5' : ''}`}>
-        <div className="max-w-6xl mx-auto p-6 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full overflow-hidden ring-2 ring-emerald-400 shadow-lg shadow-emerald-500/20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden ring-2 ring-emerald-400 shadow-lg shadow-emerald-500/20 flex-shrink-0">
               <Avatar className="w-full h-full" />
             </div>
-            <div>
-              <h1 className="text-xl font-semibold tracking-tight">Utkarsh Singh</h1>
-              <p className="text-sm text-gray-500 dark:text-gray-400">AI Engineer · Cellogen Therapeutics</p>
+            <div className="min-w-0">
+              <h1 className="text-base sm:text-xl font-semibold tracking-tight truncate">Utkarsh Singh</h1>
+              <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400 truncate">
+                <span className="hidden sm:inline">AI Engineer · Cellogen Therapeutics</span>
+                <span className="sm:hidden">AI Engineer</span>
+              </p>
             </div>
           </div>
 
-          <nav className="flex items-center gap-4">
+          <nav className="hidden md:flex items-center gap-4">
             <a href="#projects" className="text-sm hover:text-emerald-400">Projects</a>
             <a href="#experience" className="text-sm hover:text-emerald-400">Experience</a>
             <a href="#skills" className="text-sm hover:text-emerald-400">Skills</a>
@@ -72,7 +89,76 @@ export default function Portfolio() {
             <a href="#contact" className="ml-4 inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg shadow-md hover:bg-emerald-700 text-sm">Contact</a>
             <ThemeToggle />
           </nav>
+
+          <div className="flex md:hidden items-center gap-2 flex-shrink-0">
+            <ThemeToggle />
+            <button
+              type="button"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="inline-flex items-center justify-center w-10 h-10 rounded-lg ring-1 ring-gray-300 dark:ring-gray-700 hover:ring-emerald-400 hover:text-emerald-400 transition-colors"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                {mobileMenuOpen ? (
+                  <>
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                  </>
+                ) : (
+                  <>
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                  </>
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
+
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                onClick={() => setMobileMenuOpen(false)}
+                className="md:hidden fixed inset-0 top-[68px] z-20 bg-black/30 backdrop-blur-sm"
+                aria-hidden="true"
+              />
+              <motion.nav
+                initial={reduce ? { opacity: 0 } : { y: -12, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={reduce ? { opacity: 0 } : { y: -12, opacity: 0 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 28 }}
+                className="md:hidden absolute left-3 right-3 top-full mt-2 z-30 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 rounded-2xl shadow-2xl shadow-emerald-500/10 p-2"
+                aria-label="Mobile navigation"
+              >
+                {[
+                  { href: '#projects', label: 'Projects' },
+                  { href: '#experience', label: 'Experience' },
+                  { href: '#skills', label: 'Skills' },
+                  { href: RESUME_URL, label: 'Resume', external: true },
+                  { href: '#contact', label: 'Contact' },
+                ].map((item) => (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    rel={item.external ? 'noreferrer' : undefined}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block px-4 py-3 rounded-lg hover:bg-emerald-500/10 hover:text-emerald-500 transition-colors text-base font-medium dark:text-gray-100"
+                  >
+                    {item.label}
+                  </a>
+                ))}
+              </motion.nav>
+            </>
+          )}
+        </AnimatePresence>
       </header>
 
       {/* HERO */}
@@ -87,7 +173,7 @@ export default function Portfolio() {
           </div>
         </div>
 
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center p-6 py-16 md:py-24">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 items-center px-4 sm:px-6 py-10 sm:py-16 md:py-24">
           <div>
             <motion.div
               initial={reduce ? false : { y: 20, opacity: 0 }}
@@ -99,14 +185,14 @@ export default function Portfolio() {
               AI ENGINEER · GREATER NOIDA
             </motion.div>
 
-            <h2 className="text-4xl md:text-6xl font-extrabold leading-tight tracking-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-extrabold leading-tight tracking-tight">
               {["Building", "production", "GenAI", "systems."].map((word, i) => (
                 <motion.span
                   key={i}
                   initial={reduce ? false : { y: 24, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: reduce ? 0 : 0.25 + i * 0.08, duration: 0.45, ease: "easeOut" }}
-                  className="inline-block mr-3"
+                  className="inline-block mr-2 sm:mr-3"
                 >
                   {word}
                 </motion.span>
@@ -117,7 +203,7 @@ export default function Portfolio() {
               initial={reduce ? false : { y: 12, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: reduce ? 0 : 0.7, duration: 0.45 }}
-              className="mt-6 text-lg text-gray-600 max-w-xl dark:text-gray-300 leading-relaxed"
+              className="mt-5 sm:mt-6 text-base sm:text-lg text-gray-600 max-w-xl dark:text-gray-300 leading-relaxed"
             >
               AI Engineer at Cellogen Therapeutics. Currently shipping domain-specific medical AI — RAG pipelines, LoRA-fine-tuned biomedical LLMs, agentic workflows.
             </motion.p>
@@ -126,12 +212,12 @@ export default function Portfolio() {
               initial={reduce ? false : { y: 16, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: reduce ? 0 : 0.85, type: "spring", stiffness: 220, damping: 18 }}
-              className="mt-8 flex flex-wrap gap-3"
+              className="mt-7 sm:mt-8 flex flex-wrap gap-2 sm:gap-3"
             >
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event('open-chat'))}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-500/40 text-sm font-medium shadow-md transition-all"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-500/40 text-sm font-medium shadow-md transition-all"
               >
                 Ask my AI →
               </button>
@@ -140,7 +226,7 @@ export default function Portfolio() {
                 href={RESUME_URL}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg ring-1 ring-gray-300 hover:ring-emerald-400 hover:text-emerald-400 hover:bg-emerald-500/10 dark:hover:bg-emerald-500/10 text-sm font-medium dark:ring-gray-700 dark:text-gray-200 transition-colors"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg ring-1 ring-gray-300 hover:ring-emerald-400 hover:text-emerald-400 hover:bg-emerald-500/10 dark:hover:bg-emerald-500/10 text-sm font-medium dark:ring-gray-700 dark:text-gray-200 transition-colors"
               >
                 View resume
               </a>
@@ -151,7 +237,7 @@ export default function Portfolio() {
                 rel="noreferrer"
                 aria-label="GitHub"
                 title="GitHub — @utkarshsingh-8"
-                className="inline-flex items-center justify-center w-11 h-11 rounded-lg ring-1 ring-gray-300 hover:ring-emerald-400 hover:text-emerald-400 hover:bg-emerald-500/10 dark:ring-gray-700 dark:text-gray-200 transition-colors"
+                className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg ring-1 ring-gray-300 hover:ring-emerald-400 hover:text-emerald-400 hover:bg-emerald-500/10 dark:ring-gray-700 dark:text-gray-200 transition-colors"
               >
                 <SiGithub className="w-5 h-5" aria-hidden="true" />
               </a>
@@ -162,7 +248,7 @@ export default function Portfolio() {
                 rel="noreferrer"
                 aria-label="LinkedIn"
                 title="LinkedIn — utkarsh-singh80"
-                className="inline-flex items-center justify-center w-11 h-11 rounded-lg ring-1 ring-gray-300 hover:ring-emerald-400 hover:text-emerald-400 hover:bg-emerald-500/10 dark:ring-gray-700 dark:text-gray-200 transition-colors"
+                className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg ring-1 ring-gray-300 hover:ring-emerald-400 hover:text-emerald-400 hover:bg-emerald-500/10 dark:ring-gray-700 dark:text-gray-200 transition-colors"
               >
                 <SiLinkedin className="w-5 h-5" aria-hidden="true" />
               </a>
@@ -175,7 +261,7 @@ export default function Portfolio() {
                 hidden: {},
                 visible: { transition: { staggerChildren: 0.1, delayChildren: reduce ? 0 : 1.1 } }
               }}
-              className="mt-10 grid grid-cols-3 gap-3 max-w-md"
+              className="mt-8 sm:mt-10 grid grid-cols-3 gap-2 sm:gap-3 max-w-md"
             >
               {[
                 { title: "Experience", value: "1.5+ yrs" },
@@ -222,12 +308,12 @@ export default function Portfolio() {
       </section>
 
       {/* Currently Shipping */}
-      <section className="max-w-6xl mx-auto px-6 py-12 md:py-16">
-        <div className="text-xs font-mono tracking-widest text-gray-500 dark:text-gray-400 mb-6">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 md:py-16">
+        <div className="text-xs font-mono tracking-widest text-gray-500 dark:text-gray-400 mb-5 sm:mb-6">
           CURRENTLY SHIPPING
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <ShippingCard
             label="AT CELLOGEN"
             title="CAR-T AI Agent Platform"
@@ -253,10 +339,10 @@ export default function Portfolio() {
       </section>
 
       {/* Projects */}
-      <section id="projects" className="max-w-6xl mx-auto p-6 py-12 md:py-16">
+      <section id="projects" className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 md:py-16">
         <SectionTitle title="Featured Projects" subtitle="Case studies of production AI work and backend systems built end-to-end." />
 
-        <div className="mt-8 space-y-6">
+        <div className="mt-6 sm:mt-8 space-y-4 sm:space-y-6">
           <ProjectCard
             title="CAR-T AI Agent Platform"
             tagline="Multi-portal medical AI for CAR-T cell therapy"
@@ -305,11 +391,11 @@ export default function Portfolio() {
       </section>
 
       {/* Experience */}
-      <section id="experience" className="bg-white/80 py-12 dark:bg-black/20">
-        <div className="max-w-6xl mx-auto p-6">
+      <section id="experience" className="bg-white/80 py-10 sm:py-12 dark:bg-black/20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <SectionTitle title="Experience" subtitle="Where I've shipped impact" />
 
-          <div className="mt-8 space-y-6">
+          <div className="mt-6 sm:mt-8 space-y-5 sm:space-y-6">
             <TimelineItem
               period="Mar 2026 – Present"
               role="AI Engineer — Cellogen Therapeutics"
@@ -346,10 +432,10 @@ export default function Portfolio() {
       </section>
 
       {/* Skills */}
-      <section id="skills" className="max-w-6xl mx-auto p-6 py-12 md:py-16">
+      <section id="skills" className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 md:py-16">
         <SectionTitle title="Tech Stack" subtitle="AI/ML, backend, and infrastructure — tools I reach for to ship production systems." />
 
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           <SkillColumn
             index={0}
             label="AI / ML"
@@ -375,10 +461,10 @@ export default function Portfolio() {
       </section>
 
       {/* Contact */}
-      <section id="contact" className="max-w-6xl mx-auto p-6">
+      <section id="contact" className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12 md:py-16">
         <SectionTitle title="Contact" subtitle="Let's work together — I'm open to product and startup roles" />
 
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-start">
           <motion.div
             initial={reduce ? false : { y: 20, opacity: 0 }}
             whileInView={{ y: 0, opacity: 1 }}
@@ -465,7 +551,7 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <footer className="max-w-6xl mx-auto p-6 text-center text-sm text-gray-500 dark:text-gray-400">
+      <footer className="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 text-center text-sm text-gray-500 dark:text-gray-400">
         © {new Date().getFullYear()} Utkarsh Singh
       </footer>
 
@@ -522,9 +608,9 @@ function Stat({ title, value }) {
   return (
     <motion.div
       whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
-      className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 rounded-xl p-3 shadow-lg shadow-emerald-500/5 hover:shadow-emerald-500/25 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 transition-[border-color,box-shadow] duration-300">
-      <div className="text-xs text-gray-500 dark:text-gray-400">{title}</div>
-      <div className="text-lg font-semibold dark:text-gray-100">{renderedValue}</div>
+      className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 rounded-xl p-2.5 sm:p-3 shadow-lg shadow-emerald-500/5 hover:shadow-emerald-500/25 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 transition-[border-color,box-shadow] duration-300">
+      <div className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">{title}</div>
+      <div className="text-sm sm:text-base md:text-lg font-semibold dark:text-gray-100 leading-snug">{renderedValue}</div>
     </motion.div>
   );
 }
@@ -538,7 +624,7 @@ function SectionTitle({ title, subtitle }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
     >
-      <h3 className="text-2xl font-bold dark:text-gray-100">{title}</h3>
+      <h3 className="text-xl sm:text-2xl font-bold dark:text-gray-100">{title}</h3>
       <p className="text-sm text-gray-500 mt-1 dark:text-gray-400">{subtitle}</p>
     </motion.div>
   );
@@ -581,7 +667,7 @@ function ShippingCard({ label, title, desc, href }) {
       <p className="text-sm text-gray-600 mt-2 dark:text-gray-400">{desc}</p>
     </>
   );
-  const baseClass = "block bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 rounded-xl p-5 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 hover:shadow-xl hover:shadow-emerald-500/15 dark:hover:shadow-emerald-500/10 transition-[border-color,box-shadow,background-color] duration-300";
+  const baseClass = "block bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 rounded-xl p-4 sm:p-5 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 hover:shadow-xl hover:shadow-emerald-500/15 dark:hover:shadow-emerald-500/10 transition-[border-color,box-shadow,background-color] duration-300";
   if (href) {
     return (
       <motion.a
@@ -623,10 +709,10 @@ function ProjectCard({ title, tagline, challenge, approach, stack, link, note, b
       viewport={{ once: true, amount: 0.2 }}
       whileHover={reduce ? undefined : { y: -6, scale: 1.01 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-2xl p-6 md:p-8 border border-gray-200/60 dark:border-white/10 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 hover:shadow-2xl hover:shadow-emerald-500/15 dark:hover:shadow-emerald-500/10 transition-[border-color,box-shadow,background-color] duration-300"
+      className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-2xl p-5 sm:p-6 md:p-8 border border-gray-200/60 dark:border-white/10 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 hover:shadow-2xl hover:shadow-emerald-500/15 dark:hover:shadow-emerald-500/10 transition-[border-color,box-shadow,background-color] duration-300"
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <h4 className="text-2xl font-bold dark:text-gray-100">{heading}</h4>
+      <div className="flex flex-wrap items-start justify-between gap-2 sm:gap-3">
+        <h4 className="text-xl sm:text-2xl font-bold dark:text-gray-100">{heading}</h4>
         {badge && (
           <span className="text-xs font-mono tracking-widest px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-500 ring-1 ring-emerald-500/20">
             {badge}
@@ -638,7 +724,7 @@ function ProjectCard({ title, tagline, challenge, approach, stack, link, note, b
         <p className="mt-2 text-gray-500 dark:text-gray-400 italic">{tagline}</p>
       )}
 
-      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="mt-5 sm:mt-6 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         <div>
           <h5 className="text-xs font-mono tracking-widest text-emerald-500 mb-2">CHALLENGE</h5>
           <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{challenge}</p>
@@ -680,9 +766,9 @@ function SkillColumn({ label, primary, secondary, tertiary, index = 0 }) {
       viewport={{ once: true, amount: 0.2 }}
       whileHover={reduce ? undefined : { y: -4, scale: 1.01 }}
       transition={{ delay: reduce ? 0 : index * 0.1, duration: 0.4, ease: "easeOut" }}
-      className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-2xl p-6 border border-gray-200/60 dark:border-white/10 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 hover:shadow-2xl hover:shadow-emerald-500/15 dark:hover:shadow-emerald-500/10 transition-[border-color,box-shadow,background-color] duration-300"
+      className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-2xl p-5 sm:p-6 border border-gray-200/60 dark:border-white/10 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 hover:shadow-2xl hover:shadow-emerald-500/15 dark:hover:shadow-emerald-500/10 transition-[border-color,box-shadow,background-color] duration-300"
     >
-      <h4 className="text-xs font-mono tracking-widest text-emerald-500 mb-5">{label}</h4>
+      <h4 className="text-xs font-mono tracking-widest text-emerald-500 mb-4 sm:mb-5">{label}</h4>
 
       <div className="flex flex-wrap gap-x-3 gap-y-2 text-base font-semibold dark:text-gray-100 mb-4">
         {primary.map((s) => <span key={s}>{s}</span>)}
@@ -707,9 +793,9 @@ function TimelineItem({ period, role, location, bullets }) {
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="relative pl-8"
+      className="relative pl-6 sm:pl-8"
     >
-      <div className="absolute left-0 top-1 w-3 h-3 rounded-full bg-emerald-600 ring-2 ring-white dark:ring-gray-900" />
+      <div className="absolute left-0 top-1.5 w-3 h-3 rounded-full bg-emerald-600 ring-2 ring-white dark:ring-gray-900" />
       <div className="text-sm text-gray-500 dark:text-gray-400">{period} • {location}</div>
       <div className="font-semibold mt-1 dark:text-gray-100">{role}</div>
       <ul className="text-sm text-gray-600 mt-2 list-disc list-inside space-y-1 dark:text-gray-300">

@@ -54,7 +54,7 @@ function ParticleField({ count = 30 }) {
   );
 }
 
-function NetworkLines({ count = 15 }) {
+function NetworkLines({ count = 28 }) {
   const lines = useMemo(
     () =>
       Array.from({ length: count }, () => [
@@ -71,9 +71,9 @@ function NetworkLines({ count = 15 }) {
           key={i}
           points={pts}
           color="#10b981"
-          lineWidth={1}
+          lineWidth={1.2}
           transparent
-          opacity={0.22}
+          opacity={0.4}
         />
       ))}
     </>
@@ -132,7 +132,7 @@ export default function Hero3D() {
       <TiltGroup>
         <CenterIcosahedron />
         <ParticleField count={30} />
-        <NetworkLines count={15} />
+        <NetworkLines count={28} />
       </TiltGroup>
       <OrbitControls
         enableZoom={false}
