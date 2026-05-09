@@ -1,6 +1,7 @@
 /* Utkarsh_Singh_Portfolio.jsx (patched with dark variants) */
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { motion, useReducedMotion, useInView } from 'framer-motion';
+import { SiGithub, SiLinkedin } from 'react-icons/si';
 import ThemeToggle from './ThemeToggle';
 import ChatButton from './ChatButton';
 import Avatar from './Avatar';
@@ -142,6 +143,28 @@ export default function Portfolio() {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg ring-1 ring-gray-300 hover:ring-emerald-400 hover:text-emerald-400 hover:bg-emerald-500/10 dark:hover:bg-emerald-500/10 text-sm font-medium dark:ring-gray-700 dark:text-gray-200 transition-colors"
               >
                 View resume
+              </a>
+
+              <a
+                href="https://github.com/utkarshsingh-8"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                title="GitHub — @utkarshsingh-8"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-lg ring-1 ring-gray-300 hover:ring-emerald-400 hover:text-emerald-400 hover:bg-emerald-500/10 dark:ring-gray-700 dark:text-gray-200 transition-colors"
+              >
+                <SiGithub className="w-5 h-5" aria-hidden="true" />
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/utkarsh-singh80"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn — utkarsh-singh80"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-lg ring-1 ring-gray-300 hover:ring-emerald-400 hover:text-emerald-400 hover:bg-emerald-500/10 dark:ring-gray-700 dark:text-gray-200 transition-colors"
+              >
+                <SiLinkedin className="w-5 h-5" aria-hidden="true" />
               </a>
             </motion.div>
 
@@ -365,15 +388,22 @@ export default function Portfolio() {
           >
             <p className="text-gray-600 dark:text-gray-300">Prefer email? Reach me at <a className="text-emerald-600 dark:text-emerald-300" href="mailto:utkarshsingh4345@gmail.com">utkarshsingh4345@gmail.com</a></p>
 
-            <div className="bg-white rounded-xl p-4 ring-1 ring-gray-100 shadow-sm dark:bg-gray-800 dark:ring-gray-700 dark:shadow-none">
+            <motion.div
+              whileHover={reduce ? undefined : { y: -4, scale: 1.01 }}
+              className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-xl p-5 border border-gray-200/60 dark:border-white/10 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 hover:shadow-xl hover:shadow-emerald-500/15 transition-[border-color,box-shadow,background-color] duration-300"
+            >
               <h4 className="font-semibold dark:text-gray-100">Availability</h4>
               <p className="text-sm text-gray-500 mt-2 dark:text-gray-300">Open to full-time product roles. Based in Noida / India — willing to relocate for the right opportunity.</p>
 
               <div className="mt-4 flex gap-2">
-                <a href="https://github.com/utkarshsingh-8" target="_blank" rel="noreferrer" className="px-3 py-2 ring-1 ring-gray-100 rounded-md dark:ring-gray-700">GitHub</a>
-                <a href="https://www.linkedin.com/in/utkarsh-singh80" target="_blank" rel="noreferrer" className="px-3 py-2 ring-1 ring-gray-100 rounded-md dark:ring-gray-700">LinkedIn</a>
+                <a href="https://github.com/utkarshsingh-8" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-gray-200/60 dark:border-white/10 hover:border-emerald-400/60 hover:text-emerald-400 transition-colors text-sm">
+                  <SiGithub className="w-4 h-4" aria-hidden="true" /> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/utkarsh-singh80" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-gray-200/60 dark:border-white/10 hover:border-emerald-400/60 hover:text-emerald-400 transition-colors text-sm">
+                  <SiLinkedin className="w-4 h-4" aria-hidden="true" /> LinkedIn
+                </a>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
 
           <motion.form
@@ -383,7 +413,8 @@ export default function Portfolio() {
             transition={{ delay: reduce ? 0 : 0.1, duration: 0.4, ease: "easeOut" }}
             action="https://formspree.io/f/xvgvgjyd"
             method="POST"
-            className="bg-white rounded-xl p-6 ring-1 ring-gray-100 shadow-sm dark:bg-gray-800 dark:ring-gray-700 dark:shadow-none transition-colors duration-300"
+            whileHover={reduce ? undefined : { y: -4, scale: 1.005 }}
+            className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-xl p-6 border border-gray-200/60 dark:border-white/10 hover:border-emerald-400/40 dark:hover:border-emerald-400/30 hover:shadow-xl hover:shadow-emerald-500/10 transition-[border-color,box-shadow,background-color] duration-300"
           >
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-200">
               Name
@@ -435,7 +466,7 @@ export default function Portfolio() {
       </section>
 
       <footer className="max-w-6xl mx-auto p-6 text-center text-sm text-gray-500 dark:text-gray-400">
-        © {new Date().getFullYear()} Utkarsh Singh — Built with care.
+        © {new Date().getFullYear()} Utkarsh Singh
       </footer>
 
       {!isChatOpen && (
@@ -479,6 +510,7 @@ function AnimatedNumber({ to, decimals = 1, duration = 1.0 }) {
 }
 
 function Stat({ title, value }) {
+  const reduce = useReducedMotion();
   const match = typeof value === 'string' && value.match(/^(\d+(?:\.\d+)?)(.*)$/);
   const renderedValue = match ? (
     <>
@@ -488,10 +520,12 @@ function Stat({ title, value }) {
   ) : value;
 
   return (
-    <div className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 rounded-xl p-3 shadow-lg shadow-emerald-500/5 hover:shadow-emerald-500/20 hover:border-emerald-400/50 dark:hover:border-emerald-400/40 hover:scale-[1.02] transition-all">
+    <motion.div
+      whileHover={reduce ? undefined : { y: -3, scale: 1.03 }}
+      className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 rounded-xl p-3 shadow-lg shadow-emerald-500/5 hover:shadow-emerald-500/25 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 transition-[border-color,box-shadow] duration-300">
       <div className="text-xs text-gray-500 dark:text-gray-400">{title}</div>
       <div className="text-lg font-semibold dark:text-gray-100">{renderedValue}</div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -539,6 +573,7 @@ function TerminalPreview() {
 }
 
 function ShippingCard({ label, title, desc, href }) {
+  const reduce = useReducedMotion();
   const inner = (
     <>
       <div className="text-xs font-mono tracking-widest text-emerald-500 mb-3">{label}</div>
@@ -546,15 +581,28 @@ function ShippingCard({ label, title, desc, href }) {
       <p className="text-sm text-gray-600 mt-2 dark:text-gray-400">{desc}</p>
     </>
   );
-  const baseClass = "block bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 rounded-xl p-5 transition-all";
+  const baseClass = "block bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 rounded-xl p-5 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 hover:shadow-xl hover:shadow-emerald-500/15 dark:hover:shadow-emerald-500/10 transition-[border-color,box-shadow,background-color] duration-300";
   if (href) {
     return (
-      <a href={href} target="_blank" rel="noreferrer" className={`${baseClass} hover:border-emerald-400/60 dark:hover:border-emerald-400/50 hover:bg-white/80 dark:hover:bg-zinc-900/55 hover:backdrop-blur-2xl`}>
+      <motion.a
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        whileHover={reduce ? undefined : { y: -4, scale: 1.02 }}
+        className={baseClass}
+      >
         {inner}
-      </a>
+      </motion.a>
     );
   }
-  return <div className={baseClass}>{inner}</div>;
+  return (
+    <motion.div
+      whileHover={reduce ? undefined : { y: -2, scale: 1.01 }}
+      className={baseClass}
+    >
+      {inner}
+    </motion.div>
+  );
 }
 
 function ProjectCard({ title, tagline, challenge, approach, stack, link, note, badge }) {
@@ -573,9 +621,9 @@ function ProjectCard({ title, tagline, challenge, approach, stack, link, note, b
       initial={reduce ? false : { y: 20, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
-      whileHover={{ y: -2 }}
+      whileHover={reduce ? undefined : { y: -6, scale: 1.01 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="bg-white rounded-2xl p-6 md:p-8 ring-1 ring-gray-100 dark:bg-gray-800 dark:ring-gray-700 transition-shadow hover:shadow-lg dark:hover:shadow-none"
+      className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-2xl p-6 md:p-8 border border-gray-200/60 dark:border-white/10 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 hover:shadow-2xl hover:shadow-emerald-500/15 dark:hover:shadow-emerald-500/10 transition-[border-color,box-shadow,background-color] duration-300"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h4 className="text-2xl font-bold dark:text-gray-100">{heading}</h4>
@@ -630,8 +678,9 @@ function SkillColumn({ label, primary, secondary, tertiary, index = 0 }) {
       initial={reduce ? false : { y: 20, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
       viewport={{ once: true, amount: 0.2 }}
+      whileHover={reduce ? undefined : { y: -4, scale: 1.01 }}
       transition={{ delay: reduce ? 0 : index * 0.1, duration: 0.4, ease: "easeOut" }}
-      className="bg-white rounded-2xl p-6 ring-1 ring-gray-100 dark:bg-gray-800 dark:ring-gray-700"
+      className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-2xl p-6 border border-gray-200/60 dark:border-white/10 hover:border-emerald-400/60 dark:hover:border-emerald-400/40 hover:shadow-2xl hover:shadow-emerald-500/15 dark:hover:shadow-emerald-500/10 transition-[border-color,box-shadow,background-color] duration-300"
     >
       <h4 className="text-xs font-mono tracking-widest text-emerald-500 mb-5">{label}</h4>
 
