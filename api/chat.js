@@ -15,7 +15,7 @@ try {
     });
     ratelimit = new Ratelimit({
       redis,
-      limiter: Ratelimit.slidingWindow(5, '1 h'),
+      limiter: Ratelimit.slidingWindow(100, '1 h'),
       prefix: 'utkarsh-chat',
     });
   }
@@ -40,7 +40,7 @@ export default async function handler(req) {
         const wait = Math.max(1, Math.ceil((reset - Date.now()) / 60000));
         return new Response(
           JSON.stringify({
-            error: `You've used your 5 questions for this hour. Try again in ${wait} minute${wait === 1 ? '' : 's'}.`,
+            error: `You've used your 100 questions for this hour. Try again in ${wait} minute${wait === 1 ? '' : 's'}.`,
           }),
           { status: 429, headers: { 'content-type': 'application/json' } }
         );
