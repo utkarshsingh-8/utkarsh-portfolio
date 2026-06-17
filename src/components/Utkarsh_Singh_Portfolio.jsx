@@ -187,7 +187,7 @@ export default function Portfolio() {
               className="inline-flex items-center gap-2 text-xs font-mono tracking-widest mb-4 px-3 py-1.5 rounded-full bg-brand-gradient-soft border border-brand-500/30 text-brand-700 dark:text-brand-300"
             >
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-brand-500 shadow-[0_0_8px_#8b5cf6]" aria-hidden="true" />
-              AI ENGINEER · GREATER NOIDA
+              AI/ML ENGINEER · LUCKNOW
             </motion.div>
 
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-extrabold leading-tight tracking-tight">
@@ -210,7 +210,7 @@ export default function Portfolio() {
               transition={{ delay: reduce ? 0 : 0.7, duration: 0.45 }}
               className="mt-5 sm:mt-6 text-base sm:text-lg text-gray-600 max-w-xl dark:text-gray-300 leading-relaxed"
             >
-              AI Engineer at Cellogen Therapeutics. Currently shipping domain-specific medical AI — RAG pipelines, LoRA-fine-tuned biomedical LLMs, agentic workflows.
+              AI/ML Engineer at Cellogen Therapeutics, specializing in production GenAI — multi-portal RAG, LoRA-fine-tuned biomedical LLMs, multi-LLM routing, and GPU-served inference.
             </motion.p>
 
             <motion.div
@@ -318,8 +318,8 @@ export default function Portfolio() {
               <>
                 <FloatingMetricCard
                   label="RAG Pipeline"
-                  title="3-layer hybrid retrieval"
-                  detail="FAISS · BioMistral · Groq"
+                  title="3-stage evidence pipeline"
+                  detail="FAISS · MedCPT · BioMistral-7B"
                   iconPath="M4 7v10c0 2 4 3 8 3s8-1 8-3V7M4 7c0 2 4 3 8 3s8-1 8-3M4 7c0-2 4-3 8-3s8 1 8 3M4 12c0 2 4 3 8 3s8-1 8-3"
                   position="absolute hidden md:flex top-4 -right-2 lg:-right-8"
                   delay={1.2}
@@ -327,8 +327,8 @@ export default function Portfolio() {
                 />
                 <FloatingMetricCard
                   label="LoRA Fine-tune"
-                  title="BioMistral 7B on CAR-T"
-                  detail="eval_loss 1.026 → 1.014"
+                  title="BioMistral-7B on CAR-T"
+                  detail="~25% domain-accuracy gain"
                   iconPath="M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 7h10v10H7z M10 10h4v4h-4z"
                   position="absolute hidden md:flex top-1/2 -translate-y-1/2 -left-4 lg:-left-12"
                   delay={1.45}
@@ -372,16 +372,16 @@ export default function Portfolio() {
             </h3>
 
             <p className="mt-5 text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-              AI Engineer at Cellogen Therapeutics building a domain-specific medical AI — 3-layer hybrid RAG over MedCPT biomedical embeddings, LoRA-fine-tuned BioMistral 7B, and autonomous hyperparameter agents.
+              AI/ML Engineer at Cellogen Therapeutics building production medical AI — a multi-portal RAG platform for CAR-T cell therapy with a 3-stage biomedical evidence pipeline over MedCPT embeddings, LoRA-fine-tuned BioMistral-7B, and a multi-model fallback chain serving 100+ users.
             </p>
 
             <p className="mt-4 text-base text-gray-600 dark:text-gray-300 leading-relaxed">
-              1.5+ years of production backend before that — SmoochBox food-delivery at MindNerves, event-discovery platform at SVAM. Comfortable across Python, PyTorch, FastAPI, AWS, and the modern LLM application stack.
+              1+ year of production backend before that — SmoochBox food-delivery at MindNerves, event-discovery platform at North Shore Technologies. Comfortable across Python, PyTorch, FastAPI, AWS, and the modern LLM application stack.
             </p>
 
             <div className="mt-6 sm:mt-7 grid grid-cols-3 gap-2 sm:gap-3 max-w-md">
               {[
-                { title: "Experience", value: "1.5+ yrs" },
+                { title: "Backend", value: "1+ yr" },
                 { title: "Roles", value: "3 shipped" },
                 { title: "Systems", value: "5+ built" }
               ].map((s) => (
@@ -546,22 +546,21 @@ export default function Portfolio() {
           />
 
           <ProjectCard
-            title="Hybrid RAG Service"
-            tagline="Production RAG with hybrid retrieval, evals, and observability"
+            title="RAG Evaluation & Observability Service"
+            tagline="End-to-end RAG over a biomedical corpus with CI evals and tracing"
             badge="OPEN SOURCE"
             accent="from-indigo-600 via-violet-500 to-blue-500"
             iconPath="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3 M21 5c0 1.66-4 3-9 3s-9-1.34-9-3 M3 5c0-1.66 4-3 9-3s9 1.34 9 3v14c0 1.66-4 3-9 3s-9-1.34-9-3z"
             pipeline={['BM25', 'Dense', 'Reranker']}
             challenge="Most open-source RAG demos lack evals, caching, and observability — built one that ships."
             approach={[
-              "End-to-end RAG with recursive + semantic chunking, OpenAI embeddings, Pinecone vector store",
-              "Hybrid retrieval combining BM25, dense vectors, and bge-reranker",
-              "Ragas eval suite running in CI tracking context precision, faithfulness, and answer relevance",
-              "Redis semantic cache (cosine > 0.95) for repeat-query acceleration",
-              "Streaming FastAPI endpoint with token-level citations",
-              "Docker + Fly.io deployment with LangSmith tracing"
+              "End-to-end RAG over a public biomedical corpus with hybrid retrieval (BM25 + dense + reranker)",
+              "Streaming FastAPI endpoint with source-citation attribution",
+              "Ragas evaluation harness wired into CI — faithfulness, context precision, and answer relevance tracked on every commit",
+              "LangSmith tracing plus a Redis semantic cache for repeat-query acceleration",
+              "Containerized with Docker"
             ]}
-            stack={["Python", "FastAPI", "LangChain", "OpenAI", "Pinecone", "Redis", "Docker", "Ragas", "LangSmith", "Fly.io"]}
+            stack={["Python", "FastAPI", "FAISS", "BM25", "Ragas", "LangSmith", "Redis", "Docker"]}
             link="https://github.com/utkarshsingh-8"
           />
 
@@ -605,34 +604,70 @@ export default function Portfolio() {
               location="Noida, India"
               current
               bullets={[
-                "Building CAR-T AI Agent Platform — multi-portal medical AI with isolated FAISS indices and a 3-layer hybrid RAG pipeline.",
-                "Fine-tuned BioMistral 7B with LoRA; eval_loss 1.026 → 1.014 via custom Trainer on RTX PRO 6000 Blackwell.",
-                "Built AutoResearch — autonomous hyperparameter-optimization agent for LoRA experiments.",
+                "Architected a production multi-portal medical-AI platform for CAR-T cell therapy — role-specific Patient, Clinician, and Researcher experiences, each backed by its own RAG pipeline, FAISS index, and fine-tuned weights; 100+ active users.",
+                "Designed a 3-stage biomedical evidence pipeline (FAISS + MedCPT retrieval → LoRA-fine-tuned BioMistral-7B → LLM synthesis) with Llama-3.1-8B intent routing and a 5-model fallback chain — ~35% fewer ungrounded answers on a clinical eval set.",
+                "Fine-tuned BioMistral-7B with LoRA / PEFT on ~2,000 curated biomedical examples — ~25% domain-accuracy gain over the base model on a held-out clinical QA set.",
+                "Deployed 7B inference on an RTX PRO 6000 GPU via Flask with VRAM-aware quantization; shipped end-to-end with a Next.js 14 + TypeScript frontend, JWT auth, and Redis caching at ~2.5s p95.",
               ]}
             />
             <ExperienceCard
               index={1}
-              period="Feb 2025 – Oct 2025"
-              role="Software Engineer"
-              company="MindNerves Technologies"
-              location="Pune, India"
+              period="May 2025 – Feb 2026"
+              role="Career Break"
+              company="Health Recovery & Self-Directed AI/ML Upskilling"
+              location="Remote"
               bullets={[
-                "Shipped backend for SmoochBox (US food-delivery) — restaurant discovery, cart, checkout, real-time order tracking.",
-                "Cut p95 API latency 35% via Redis read-through caching, N+1 elimination, composite Postgres indexes.",
-                "PostGIS + Redis GEO geolocation search — discovery query time 420ms → 180ms.",
+                "Planned break for health recovery while deepening hands-on skills in LLM fine-tuning, retrieval-augmented generation, and model evaluation through self-directed study.",
               ]}
             />
             <ExperienceCard
               index={2}
-              period="May 2024 – Jan 2025"
+              period="Jan 2025 – May 2025"
               role="Software Engineer"
-              company="SVAM International Inc."
+              company="MindNerves Technology Services"
+              location="Pune, India"
+              bullets={[
+                "Shipped backend for SmoochBox (US food-delivery) — location-based restaurant discovery, cart, checkout, real-time order tracking; cut p95 API latency 35% via Redis read-through caching, N+1 elimination, composite Postgres indexes.",
+                "Built geolocation search with PostGIS + Redis GEO — discovery query time ~420ms → ~180ms across regions.",
+              ]}
+            />
+            <ExperienceCard
+              index={3}
+              period="May 2024 – Jan 2025"
+              role="Consultant / Software Engineer"
+              company="North Shore Technologies"
               location="Noida, India"
               bullets={[
-                "Built REST services on Node.js + Express + MongoDB for a US event-discovery platform.",
+                "Built REST services on Node.js + Express + MongoDB for a US event-discovery platform (listings, ticketing, venue management).",
                 "Reduced API response time 40% via query refactoring, compound indexes, and pagination on hot endpoints.",
               ]}
             />
+          </div>
+
+          <div className="mt-10 sm:mt-12">
+            <div className="text-center mb-5 sm:mb-6">
+              <div className="inline-flex items-center gap-2 text-xs font-mono tracking-widest px-3 py-1 rounded-full bg-brand-gradient-soft border border-brand-500/30 text-brand-700 dark:text-brand-300">
+                <span className="inline-block w-1.5 h-1.5 rounded-full bg-brand-500" aria-hidden="true" />
+                EDUCATION
+              </div>
+            </div>
+            <div className="max-w-2xl mx-auto bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl rounded-2xl p-5 sm:p-6 border border-gray-200/60 dark:border-white/10">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-xl bg-brand-gradient-soft border border-brand-500/30 flex items-center justify-center flex-shrink-0">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-brand-500 dark:text-brand-300" aria-hidden="true">
+                    <path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 1 2.7 2.5 6 2.5s6-1.5 6-2.5v-5" />
+                  </svg>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <h4 className="text-lg font-semibold dark:text-gray-100 leading-tight">B.Tech, Information Technology</h4>
+                    <span className="text-xs font-mono tracking-widest text-gray-500 dark:text-gray-400">Jul 2020 – Jun 2024</span>
+                  </div>
+                  <div className="text-sm text-brand-600 dark:text-brand-300 font-medium mt-0.5">Babu Banarasi Das Northern India Institute of Technology</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Lucknow, India</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -653,31 +688,31 @@ export default function Portfolio() {
           <SkillCard
             index={0}
             label="AI / GenAI"
-            items={['RAG, hybrid retrieval', 'LoRA fine-tuning', 'Prompt engineering', 'Evaluation (Ragas)']}
+            items={['RAG · hybrid retrieval · reranking', 'LoRA / PEFT fine-tuning', 'Multi-LLM orchestration', 'Prompt eng · Ragas · LangSmith']}
             iconPath="M11 3l2.5 5L19 10l-5.5 2L11 17l-2.5-5L3 10l5.5-2zM18 4l1 2l2 1l-2 1l-1 2l-1-2l-2-1l2-1zM17 17l.7 1.5l1.6.7l-1.6.7l-.7 1.5l-.7-1.5l-1.6-.7l1.6-.7z"
           />
           <SkillCard
             index={1}
-            label="LLMs & Models"
-            items={['BioMistral 7B', 'Llama 3.3 · Qwen3-32B', 'Claude · GPT-4', 'Groq · OpenAI · Anthropic']}
+            label="LLMs & APIs"
+            items={['BioMistral-7B', 'Llama 3.1 / 3.3', 'GPT-4 · Claude', 'OpenAI · Anthropic · Groq']}
             iconPath="M8 5h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zM9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M19 9h3M19 15h3M2 9h3M2 15h3"
           />
           <SkillCard
             index={2}
             label="ML & Vector"
-            items={['PyTorch · Transformers', 'PEFT · LangChain', 'FAISS · Pinecone', 'Hugging Face · MedCPT']}
+            items={['PyTorch · Transformers', 'HuggingFace · PEFT', 'Embeddings · MedCPT', 'FAISS · pgvector · Pinecone · BM25']}
             iconPath="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3M21 5c0 1.66-4 3-9 3s-9-1.34-9-3M3 5c0-1.66 4-3 9-3s9 1.34 9 3v14c0 1.66-4 3-9 3s-9-1.34-9-3z"
           />
           <SkillCard
             index={3}
-            label="Backend & API"
-            items={['FastAPI · Flask', 'Node.js · Express', 'PostgreSQL · Redis', 'REST · JWT · WebSockets']}
+            label="Backend & Data"
+            items={['FastAPI · Flask · Node.js', 'REST · JWT', 'PostgreSQL · Redis · MongoDB']}
             iconPath="M5 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM5 17a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v.01M9 8h.01M9 18h.01"
           />
           <SkillCard
             index={4}
-            label="Cloud / DevOps"
-            items={['AWS (EC2, S3, Lambda)', 'Docker · GitHub Actions', 'CUDA · Cloudflare Tunnel', 'Vercel · Fly.io']}
+            label="Cloud & Languages"
+            items={['AWS (EC2, S3, Lambda)', 'Docker · GitHub Actions (CI/CD)', 'CUDA', 'Python · JS / TS · SQL']}
             iconPath="M3 15a4 4 0 0 0 4 4h11a4 4 0 0 0 0-8a5 5 0 0 0-9.5-1.5A4 4 0 0 0 3 15z"
           />
         </div>
@@ -729,7 +764,7 @@ export default function Portfolio() {
               </div>
               <div className="min-w-0">
                 <div className="text-[10px] font-mono tracking-widest text-gray-500 dark:text-gray-400">LOCATION</div>
-                <div className="text-sm font-medium text-gray-900 dark:text-gray-100">Greater Noida, India</div>
+                <div className="text-sm font-medium text-gray-900 dark:text-gray-100">Lucknow, India</div>
               </div>
             </div>
 
@@ -739,7 +774,7 @@ export default function Portfolio() {
               </div>
               <div className="min-w-0">
                 <div className="text-[10px] font-mono tracking-widest text-gray-500 dark:text-gray-400">STATUS</div>
-                <div className="text-sm font-medium text-gray-900 dark:text-gray-100">Open to AI Engineer roles</div>
+                <div className="text-sm font-medium text-gray-900 dark:text-gray-100">Open to AI/ML Engineer roles</div>
               </div>
             </div>
 
