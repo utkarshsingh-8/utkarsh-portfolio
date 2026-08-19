@@ -1,20 +1,23 @@
 {
-    "name": "Utkarsh Singh Portfolio",
-    "short_name": "Utkarsh",
-    "icons": [
-      {
-        "src": "/favicon-32x32.png",
-        "sizes": "32x32",
-        "type": "image/png"
-      },
-      {
-        "src": "/favicon.svg",
-        "sizes": "any",
-        "type": "image/svg+xml"
-      }
-    ],
-    "theme_color": "#0f172a",
-    "background_color": "#0f172a",
-    "display": "standalone"
-  }
-  
+  "name": "Utkarsh Singh — AI/ML Engineer",
+  "short_name": "Utkarsh",
+  "description": "Portfolio of Utkarsh Singh — AI/ML Engineer building production GenAI: multi-portal RAG, LoRA-fine-tuned biomedical LLMs, and GPU-served inference.",
+  "start_url": "/",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#8b5cf6",
+  "background_color": "#0a0913",
+  "display": "standalone"
+}
