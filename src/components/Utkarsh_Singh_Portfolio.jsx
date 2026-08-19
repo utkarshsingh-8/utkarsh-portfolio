@@ -1,4 +1,4 @@
-/* Utkarsh_Singh_Portfolio.jsx (patched with dark variants) */
+/* Utkarsh Singh — portfolio. Built on the token layer in src/index.css. */
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { motion, useReducedMotion, useInView, AnimatePresence } from 'framer-motion';
 import { SiGithub, SiLinkedin, SiPython, SiPytorch, SiHuggingface, SiFastapi, SiDocker, SiVercel } from 'react-icons/si';
@@ -6,8 +6,8 @@ import ThemeToggle from './ThemeToggle';
 import ChatButton from './ChatButton';
 import Avatar from './Avatar';
 import BotAvatar from './BotAvatar';
+import HeroPipeline from './HeroPipeline';
 
-const Hero3D = lazy(() => import('./Hero3D'));
 const ChatPanel = lazy(() => import('./ChatPanel'));
 
 function useMatchMedia(query) {
@@ -175,36 +175,38 @@ export default function Portfolio() {
 
       {/* HERO */}
       <section className="relative overflow-hidden">
-        {/* Aurora */}
+        {/* Ambient aurora. Two blobs on phones, four from md up - a 120px blur
+            is expensive to composite on mobile GPUs. */}
         <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
           <div className="absolute inset-0 dark:mix-blend-screen">
-            <div className="aurora-blob-1 absolute top-[8%] left-[12%] w-[600px] h-[600px] rounded-full bg-violet-500/15 dark:bg-violet-500/25 blur-[120px]" />
-            <div className="aurora-blob-2 absolute top-[18%] right-[8%] w-[600px] h-[600px] rounded-full bg-indigo-500/12 dark:bg-indigo-500/22 blur-[120px]" />
-            <div className="aurora-blob-3 absolute bottom-[10%] left-[28%] w-[600px] h-[600px] rounded-full bg-fuchsia-500/8 dark:bg-fuchsia-500/15 blur-[120px]" />
-            <div className="aurora-blob-4 absolute bottom-[18%] right-[18%] w-[500px] h-[500px] rounded-full bg-violet-400/10 dark:bg-violet-400/20 blur-[100px]" />
+            <div className="aurora-blob-1 absolute top-[8%] left-[12%] w-[420px] md:w-[600px] h-[420px] md:h-[600px] rounded-full bg-violet-500/20 dark:bg-violet-500/25 blur-[90px] md:blur-[120px]" />
+            <div className="aurora-blob-2 absolute top-[18%] right-[8%] w-[420px] md:w-[600px] h-[420px] md:h-[600px] rounded-full bg-indigo-500/16 dark:bg-indigo-500/22 blur-[90px] md:blur-[120px]" />
+            <div className="aurora-blob-3 hidden md:block absolute bottom-[10%] left-[28%] w-[600px] h-[600px] rounded-full bg-fuchsia-500/10 dark:bg-fuchsia-500/15 blur-[120px]" />
+            <div className="aurora-blob-4 hidden md:block absolute bottom-[18%] right-[18%] w-[500px] h-[500px] rounded-full bg-violet-400/12 dark:bg-violet-400/20 blur-[100px]" />
           </div>
         </div>
 
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 items-center px-4 sm:px-6 py-10 sm:py-16 md:py-24">
-          <div>
+        <div className="shell grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center py-14 sm:py-20 lg:py-28">
+          {/* ---------- Copy ---------- */}
+          <div className="lg:col-span-7">
             <motion.div
-              initial={reduce ? false : { y: 20, opacity: 0 }}
+              initial={reduce ? false : { y: 16, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: reduce ? 0 : 0.1, duration: 0.4 }}
-              className="inline-flex items-center gap-2 text-xs font-mono tracking-widest mb-4 px-3 py-1.5 rounded-full bg-brand-gradient-soft border border-brand-500/30 text-brand-700 dark:text-brand-300"
+              className="eyebrow-pill mb-6"
             >
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-brand-500 shadow-[0_0_8px_#8b5cf6]" aria-hidden="true" />
-              AI/ML ENGINEER · NOIDA
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
+              AI/ML Engineer · Noida
             </motion.div>
 
-            <h2 className="text-3xl sm:text-4xl md:text-6xl font-extrabold leading-tight tracking-tight">
-              {["Building", "production", "GenAI", "systems."].map((word, i) => (
+            <h2 className="text-display font-extrabold">
+              {['Building', 'production', 'GenAI', 'systems.'].map((word, i) => (
                 <motion.span
                   key={i}
-                  initial={reduce ? false : { y: 24, opacity: 0 }}
+                  initial={reduce ? false : { y: 22, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
-                  transition={{ delay: reduce ? 0 : 0.25 + i * 0.08, duration: 0.45, ease: "easeOut" }}
-                  className={`inline-block mr-2 sm:mr-3 ${word === "GenAI" ? "gradient-text" : ""}`}
+                  transition={{ delay: reduce ? 0 : 0.22 + i * 0.07, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className={`inline-block mr-[0.28em] ${word === 'GenAI' ? 'gradient-text' : ''}`}
                 >
                   {word}
                 </motion.span>
@@ -214,32 +216,32 @@ export default function Portfolio() {
             <motion.p
               initial={reduce ? false : { y: 12, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: reduce ? 0 : 0.7, duration: 0.45 }}
-              className="mt-5 sm:mt-6 text-base sm:text-lg text-gray-600 max-w-xl dark:text-gray-300 leading-relaxed"
+              transition={{ delay: reduce ? 0 : 0.6, duration: 0.45 }}
+              className="mt-6 text-lede text-ink-muted max-w-prose"
             >
-              AI/ML Engineer at Cellogen Therapeutics, specializing in production GenAI — multi-portal RAG, LoRA-fine-tuned biomedical LLMs, multi-LLM routing, and GPU-served inference.
+              AI/ML Engineer at Cellogen Therapeutics, building medical AI that ships —
+              multi-portal RAG, LoRA-fine-tuned biomedical LLMs, multi-LLM routing, and
+              GPU-served inference.
             </motion.p>
 
             <motion.div
-              initial={reduce ? false : { y: 16, opacity: 0 }}
+              initial={reduce ? false : { y: 14, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: reduce ? 0 : 0.85, type: "spring", stiffness: 220, damping: 18 }}
-              className="mt-7 sm:mt-8 flex flex-wrap gap-2 sm:gap-3"
+              transition={{ delay: reduce ? 0 : 0.72, duration: 0.45 }}
+              className="mt-8 flex flex-wrap items-center gap-3"
             >
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event('open-chat'))}
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg bg-brand-gradient text-white hover:shadow-brand-glow text-sm font-medium shadow-md shadow-brand-500/30 transition-all"
+                className="btn-primary"
               >
-                Ask my AI →
+                Ask my AI
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
               </button>
 
-              <a
-                href={RESUME_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-lg ring-1 ring-gray-300 hover:ring-brand-400 hover:text-brand-500 dark:hover:text-brand-300 hover:bg-brand-500/10 text-sm font-medium dark:ring-gray-700 dark:text-gray-200 transition-colors"
-              >
+              <a href={RESUME_URL} target="_blank" rel="noreferrer" className="btn-secondary">
                 View resume
               </a>
 
@@ -247,111 +249,63 @@ export default function Portfolio() {
                 href="https://github.com/utkarshsingh-8"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="GitHub"
+                aria-label="GitHub profile"
                 title="GitHub — @utkarshsingh-8"
-                className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg ring-1 ring-gray-300 hover:ring-brand-400 hover:text-brand-500 dark:hover:text-brand-300 hover:bg-brand-500/10 dark:ring-gray-700 dark:text-gray-200 transition-colors"
+                className="btn-icon"
               >
-                <SiGithub className="w-5 h-5" aria-hidden="true" />
+                <SiGithub className="w-[18px] h-[18px]" aria-hidden="true" />
               </a>
 
               <a
                 href="https://www.linkedin.com/in/utkarsh-singh80"
                 target="_blank"
                 rel="noreferrer"
-                aria-label="LinkedIn"
+                aria-label="LinkedIn profile"
                 title="LinkedIn — utkarsh-singh80"
-                className="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-lg ring-1 ring-gray-300 hover:ring-brand-400 hover:text-brand-500 dark:hover:text-brand-300 hover:bg-brand-500/10 dark:ring-gray-700 dark:text-gray-200 transition-colors"
+                className="btn-icon"
               >
-                <SiLinkedin className="w-5 h-5" aria-hidden="true" />
+                <SiLinkedin className="w-[18px] h-[18px]" aria-hidden="true" />
               </a>
             </motion.div>
 
             <motion.div
               initial={reduce ? false : { y: 12, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: reduce ? 0 : 1.0, duration: 0.5 }}
-              className="mt-7 sm:mt-9"
+              transition={{ delay: reduce ? 0 : 0.85, duration: 0.5 }}
+              className="mt-10"
             >
-              <div className="text-xs font-mono tracking-widest text-gray-500 dark:text-gray-400 mb-3">
-                TECH STACK
-              </div>
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              <div className="eyebrow mb-3">Tech stack</div>
+              <div className="flex flex-wrap items-center gap-2.5">
                 {[
                   { Icon: SiPython, label: 'Python', color: '#3776AB' },
                   { Icon: SiPytorch, label: 'PyTorch', color: '#EE4C2C' },
                   { Icon: SiHuggingface, label: 'Hugging Face', color: '#FFD21E' },
                   { Icon: SiFastapi, label: 'FastAPI', color: '#009688' },
                   { Icon: SiDocker, label: 'Docker', color: '#2496ED' },
-                  { Icon: SiVercel, label: 'Vercel', color: '#000000' },
+                  { Icon: SiVercel, label: 'Vercel', color: 'currentColor' },
                 ].map(({ Icon, label, color }) => (
                   <span
                     key={label}
                     title={label}
-                    className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-white/60 dark:bg-zinc-900/40 border border-gray-200/60 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:scale-110 hover:border-brand-400/60 transition-all"
+                    className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-surface
+                               border border-hairline/[0.09] text-ink-muted shadow-card
+                               hover:border-accent/45 hover:-translate-y-0.5 transition-all duration-200"
                   >
-                    <Icon className="w-5 h-5" style={{ color }} aria-hidden="true" />
+                    <Icon className="w-[18px] h-[18px]" style={{ color }} aria-hidden="true" />
                     <span className="sr-only">{label}</span>
                   </span>
                 ))}
               </div>
             </motion.div>
-
           </div>
 
-          <div className="relative">
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.15 }}
-              className="absolute -right-12 top-8 w-72 h-72 rounded-full opacity-40 blur-3xl bg-brand-gradient hidden md:block"
+          {/* ---------- Pipeline diagram ---------- */}
+          <div className="lg:col-span-5 relative">
+            <div
+              className="absolute -inset-6 rounded-[3rem] bg-brand-radial opacity-50 blur-2xl pointer-events-none hidden sm:block"
+              aria-hidden="true"
             />
-
-            {isDesktop ? (
-              <motion.div
-                initial={reduce ? false : { scale: 0.92, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: reduce ? 0 : 1.0, duration: 0.6, ease: "easeOut" }}
-                className="relative w-full aspect-square max-h-[480px]"
-              >
-                <Suspense fallback={<TerminalPreview />}>
-                  <Hero3D />
-                </Suspense>
-              </motion.div>
-            ) : (
-              <TerminalPreview />
-            )}
-
-            {isDesktop && (
-              <>
-                <FloatingMetricCard
-                  label="RAG Pipeline"
-                  title="3-stage evidence pipeline"
-                  detail="FAISS · MedCPT · BioMistral-7B"
-                  iconPath="M4 7v10c0 2 4 3 8 3s8-1 8-3V7M4 7c0 2 4 3 8 3s8-1 8-3M4 7c0-2 4-3 8-3s8 1 8 3M4 12c0 2 4 3 8 3s8-1 8-3"
-                  position="absolute hidden md:flex top-4 -right-2 lg:-right-8"
-                  delay={1.2}
-                  reduce={reduce}
-                />
-                <FloatingMetricCard
-                  label="LoRA Fine-tune"
-                  title="BioMistral-7B on CAR-T"
-                  detail="~25% domain-accuracy gain"
-                  iconPath="M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2M7 7h10v10H7z M10 10h4v4h-4z"
-                  position="absolute hidden md:flex top-1/2 -translate-y-1/2 -left-4 lg:-left-12"
-                  delay={1.45}
-                  reduce={reduce}
-                />
-                <FloatingMetricCard
-                  label="API Latency"
-                  title="PostGIS + Redis GEO"
-                  detail="420ms → 180ms"
-                  iconPath="M13 10V3L4 14h7v7l9-11h-7z"
-                  position="absolute hidden md:flex bottom-2 -right-2 lg:-right-8"
-                  delay={1.7}
-                  reduce={reduce}
-                />
-              </>
-            )}
+            <HeroPipeline className="relative mx-auto max-w-md lg:max-w-none" />
           </div>
         </div>
       </section>
@@ -928,57 +882,6 @@ function Stat({ title, value }) {
       className="bg-white/70 dark:bg-zinc-900/40 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 rounded-xl p-2.5 sm:p-3 shadow-lg shadow-brand-500/5 hover:shadow-brand-500/25 hover:border-brand-400/60 dark:hover:border-brand-400/40 transition-[border-color,box-shadow] duration-300">
       <div className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">{title}</div>
       <div className="text-sm sm:text-base md:text-lg font-semibold dark:text-gray-100 leading-snug">{renderedValue}</div>
-    </motion.div>
-  );
-}
-
-function FloatingMetricCard({ label, title, detail, iconPath, position, delay, reduce }) {
-  return (
-    <motion.div
-      initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.9, y: 8 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ delay: reduce ? 0 : delay, duration: 0.5, ease: 'easeOut' }}
-      whileHover={reduce ? undefined : { y: -4, scale: 1.04 }}
-      className={`${position} z-10 items-start gap-3 p-3 pr-4 rounded-xl bg-white/80 dark:bg-zinc-900/70 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 shadow-xl shadow-brand-500/10 max-w-[220px] hover:border-brand-400/60 transition-colors`}
-    >
-      <div className="w-9 h-9 rounded-lg bg-brand-gradient-soft border border-brand-500/30 flex items-center justify-center flex-shrink-0">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-brand-500 dark:text-brand-300" aria-hidden="true">
-          <path d={iconPath} />
-        </svg>
-      </div>
-      <div className="min-w-0">
-        <div className="text-[10px] font-mono tracking-widest text-brand-700 dark:text-brand-300 uppercase">{label}</div>
-        <div className="text-sm font-semibold text-gray-900 dark:text-gray-100 leading-tight mt-0.5">{title}</div>
-        <div className="text-xs font-mono text-gray-500 dark:text-gray-400 mt-0.5">{detail}</div>
-      </div>
-    </motion.div>
-  );
-}
-
-function TerminalPreview() {
-  return (
-    <motion.div
-      initial={{ y: 12, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ delay: 0.25 }}
-      className="relative bg-zinc-900 rounded-xl shadow-2xl ring-1 ring-zinc-700 overflow-hidden"
-    >
-      <div className="flex items-center gap-2 px-4 py-3 bg-zinc-800 border-b border-zinc-700">
-        <span className="w-3 h-3 rounded-full bg-red-500/80" />
-        <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
-        <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-        <span className="ml-3 text-xs font-mono text-zinc-400">ask-utkarsh</span>
-      </div>
-
-      <div className="p-5 font-mono text-sm leading-relaxed">
-        <div>
-          <span className="text-zinc-500">$</span> <span className="text-brand-400">ask</span> <span className="text-zinc-300">"what is Utkarsh building right now?"</span>
-        </div>
-        <div className="mt-3 text-zinc-200">
-          Building <span className="text-brand-400">CAR-T AI Agent Platform</span> — multi-portal medical AI with 3-layer hybrid RAG, LoRA fine-tuning, and an autonomous research agent.
-          <span className="ml-1 inline-block w-2 h-4 bg-brand-400 animate-pulse align-middle" />
-        </div>
-      </div>
     </motion.div>
   );
 }

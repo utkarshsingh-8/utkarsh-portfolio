@@ -22,7 +22,7 @@ Production GenAI — RAG, LoRA fine-tuning, biomedical LLMs.
 github.com/utkarshsingh-8
 linkedin.com/in/utkarsh-singh80
 
-%cBuilt with React · Vite · Tailwind · framer-motion · Three.js · Vercel Edge · Groq.`,
+%cBuilt with React · Vite · Tailwind · framer-motion · Vercel Edge · Groq.`,
     'color:#8b5cf6; font-weight:bold; line-height:1.1;',
     'color:#9ca3af; font-family:monospace;',
     'color:#a78bfa; font-weight:bold;',
