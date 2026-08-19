@@ -51,21 +51,10 @@ export default async function handler(req) {
   }
 
   if (!process.env.GROQ_API_KEY) {
-    const envKeys = Object.keys(process.env).filter(
-      (k) =>
-        k.startsWith('GROQ_') ||
-        k.startsWith('UPSTASH_') ||
-        k.startsWith('VERCEL_') ||
-        k === 'NODE_ENV'
-    );
+    // Diagnostics stay server-side; the client gets no environment detail.
+    console.error('GROQ_API_KEY is not set - chat endpoint disabled.');
     return new Response(
-      JSON.stringify({
-        error: "GROQ_API_KEY not loaded. Visible relevant env keys: " + envKeys.join(', '),
-        debug: {
-          totalEnvKeys: Object.keys(process.env).length,
-          relevant: envKeys,
-        },
-      }),
+      JSON.stringify({ error: 'The assistant is temporarily unavailable. Try again later.' }),
       { status: 503, headers: { 'content-type': 'application/json' } }
     );
   }
@@ -90,8 +79,9 @@ export default async function handler(req) {
     });
     return result.toUIMessageStreamResponse();
   } catch (err) {
+    console.error('Chat handler failed:', err);
     return new Response(
-      JSON.stringify({ error: err?.message || 'Internal error' }),
+      JSON.stringify({ error: 'Something went wrong generating a reply. Try again.' }),
       { status: 500, headers: { 'content-type': 'application/json' } }
     );
   }

@@ -66,20 +66,20 @@ export default function ChatPanel({ open, onClose }) {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: '100%', opacity: 0 }}
             transition={{ type: 'spring', stiffness: 200, damping: 28 }}
-            className="fixed z-50 inset-x-0 bottom-0 md:inset-auto md:right-6 md:bottom-6 md:top-auto md:w-[420px] md:max-h-[70vh] bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 rounded-t-2xl md:rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+            className="fixed z-50 inset-x-0 bottom-0 md:inset-auto md:right-6 md:bottom-6 md:top-auto md:w-[420px] md:max-h-[70vh] bg-surface border border-hairline/[0.10] rounded-t-2xl md:rounded-2xl shadow-float flex flex-col overflow-hidden"
             role="dialog"
             aria-label="Chat with Utkarsh's AI"
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200/60 dark:border-white/10">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-hairline/[0.08]">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="text-sm font-mono text-gray-600 dark:text-gray-300">ask-utkarsh</span>
+                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                <span className="text-sm font-mono text-ink-muted">ask-utkarsh</span>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close chat"
-                className="text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-2xl leading-none px-2 -mr-2"
+                className="text-ink-subtle hover:text-ink text-2xl leading-none px-2 -mr-2 transition-colors"
               >
                 ×
               </button>
@@ -88,7 +88,7 @@ export default function ChatPanel({ open, onClose }) {
             <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3 max-h-[60vh] md:max-h-none">
               {messages.length === 0 && (
                 <div className="space-y-3">
-                  <p className="text-sm text-gray-600 dark:text-gray-300">
+                  <p className="text-sm text-ink-muted">
                     Ask anything about Utkarsh's work, projects, or experience.
                   </p>
                   <div className="grid gap-2">
@@ -98,7 +98,7 @@ export default function ChatPanel({ open, onClose }) {
                         type="button"
                         onClick={() => send(q)}
                         disabled={isLoading}
-                        className="text-left text-sm px-3 py-2 rounded-lg border border-gray-200/60 dark:border-white/10 hover:border-emerald-400/60 hover:text-emerald-500 transition-colors disabled:opacity-50 dark:text-gray-200"
+                        className="text-left text-sm px-3 py-2.5 rounded-xl border border-hairline/[0.10] text-ink-muted hover:border-accent/50 hover:text-accent hover:bg-accent-tint/[0.06] transition-colors disabled:opacity-50"
                       >
                         {q}
                       </button>
@@ -114,12 +114,12 @@ export default function ChatPanel({ open, onClose }) {
                     <div
                       className={`inline-block max-w-[85%] px-3 py-2 rounded-xl text-sm leading-relaxed ${
                         isUser
-                          ? 'bg-emerald-600 text-white rounded-br-sm'
-                          : 'bg-gray-100/80 dark:bg-zinc-800/80 text-gray-800 dark:text-gray-100 rounded-bl-sm whitespace-pre-wrap'
+                          ? 'bg-brand-gradient text-white rounded-br-sm'
+                          : 'bg-hairline/[0.05] text-ink rounded-bl-sm whitespace-pre-wrap'
                       }`}
                     >
                       {text || (!isUser && isLoading && (
-                        <span className="inline-block w-2 h-4 bg-emerald-400 animate-pulse align-middle" />
+                        <span className="inline-block w-2 h-4 bg-accent animate-caret align-middle" />
                       ))}
                     </div>
                   </div>
@@ -137,19 +137,19 @@ export default function ChatPanel({ open, onClose }) {
                 e.preventDefault();
                 send(input);
               }}
-              className="border-t border-gray-200/60 dark:border-white/10 p-3 flex gap-2"
+              className="border-t border-hairline/[0.08] p-3 flex gap-2"
             >
               <input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask anything…"
                 disabled={isLoading}
-                className="flex-1 bg-transparent text-sm font-mono px-3 py-2 rounded-lg border border-gray-200/60 dark:border-white/10 focus:outline-none focus:border-emerald-400/60 disabled:opacity-60 dark:text-gray-100 placeholder-gray-400"
+                className="flex-1 field font-mono py-2.5 disabled:opacity-60"
               />
               <button
                 type="submit"
                 disabled={isLoading || !input.trim()}
-                className="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="btn-primary px-4 py-2.5 disabled:cursor-not-allowed"
               >
                 Send
               </button>

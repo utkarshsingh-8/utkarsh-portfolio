@@ -23,9 +23,9 @@ github.com/utkarshsingh-8
 linkedin.com/in/utkarsh-singh80
 
 %cBuilt with React · Vite · Tailwind · framer-motion · Three.js · Vercel Edge · Groq.`,
-    'color:#10b981; font-weight:bold; line-height:1.1;',
+    'color:#8b5cf6; font-weight:bold; line-height:1.1;',
     'color:#9ca3af; font-family:monospace;',
-    'color:#34d399; font-weight:bold;',
+    'color:#a78bfa; font-weight:bold;',
     'color:#6b7280; font-family:monospace;',
     'color:#475569; font-style:italic;'
   );

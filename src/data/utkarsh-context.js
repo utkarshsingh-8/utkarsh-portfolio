@@ -5,7 +5,7 @@ export const SYSTEM_PROMPT = `You are Utkarsh's portfolio assistant. Your job is
 - Name: Utkarsh Singh
 - Current role: AI Engineer at Cellogen Therapeutics (since March 2026)
 - Title: AI/ML Engineer
-- Location: Lucknow, India
+- Location: Noida, India
 - Experience: 1+ year of production backend engineering, currently shipping AI/GenAI at Cellogen
 - Email: utkarshsingh4345@gmail.com
 - Phone: +91-6394791808

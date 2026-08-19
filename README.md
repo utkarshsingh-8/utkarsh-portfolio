@@ -64,15 +64,30 @@ npm run dev
 
 🌍 Visit **[http://localhost:5173](http://localhost:5173)** to view your portfolio locally.
 
+> `npm run dev` serves the frontend only — the **"Ask my AI" chat will 404**,
+> because `/api/chat` is a Vercel Edge Function that Vite does not run.
+> To exercise the chat endpoint locally, use:
+>
+> ```bash
+> npm run dev:vercel
+> ```
+>
+> which runs `vercel dev` with `.env.local` loaded.
+
 ---
 
-## ⚙️ Environment Variables (Optional)
+## ⚙️ Environment Variables
 
-| Variable                 | Description                           |
-| ------------------------ | ------------------------------------- |
-| `VITE_GA_MEASUREMENT_ID` | Google Analytics Measurement ID (GA4) |
+Copy `.env.example` to `.env.local` and fill in the values. `.env.local` is
+gitignored — never commit secrets.
 
-Add it to `.env` file or in Vercel Environment settings.
+| Variable                   | Required | Description                                                        |
+| -------------------------- | -------- | ------------------------------------------------------------------ |
+| `GROQ_API_KEY`             | Yes      | Powers the "Ask my AI" chatbot. Free key at [console.groq.com](https://console.groq.com). Without it `/api/chat` returns 503. |
+| `UPSTASH_REDIS_REST_URL`   | No       | Upstash Redis REST URL. Enables per-IP rate limiting (100 questions/hour). |
+| `UPSTASH_REDIS_REST_TOKEN` | No       | Upstash Redis REST token. Both Upstash vars must be set for rate limiting to activate. |
+
+In production, set these in **Vercel → Project → Settings → Environment Variables**.
 
 ---
 

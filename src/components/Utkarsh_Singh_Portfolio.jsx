@@ -65,6 +65,13 @@ export default function Portfolio() {
     return () => window.removeEventListener('keydown', handler);
   }, [mobileMenuOpen]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = prev; };
+  }, [mobileMenuOpen]);
+
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white text-gray-800 dark:from-gray-900 dark:to-black dark:text-gray-100 antialiased transition-colors duration-300">
       <header className={`sticky top-0 z-30 transition-colors duration-300 ${scrolled ? 'bg-white/70 dark:bg-zinc-900/70 backdrop-blur-md border-b border-gray-200/60 dark:border-white/5' : ''}`}>
@@ -128,7 +135,7 @@ export default function Portfolio() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.18 }}
                 onClick={() => setMobileMenuOpen(false)}
-                className="md:hidden fixed inset-0 top-[68px] z-20 bg-black/30 backdrop-blur-sm"
+                className="md:hidden fixed inset-0 z-20 bg-black/40 backdrop-blur-sm"
                 aria-hidden="true"
               />
               <motion.nav
@@ -187,7 +194,7 @@ export default function Portfolio() {
               className="inline-flex items-center gap-2 text-xs font-mono tracking-widest mb-4 px-3 py-1.5 rounded-full bg-brand-gradient-soft border border-brand-500/30 text-brand-700 dark:text-brand-300"
             >
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-brand-500 shadow-[0_0_8px_#8b5cf6]" aria-hidden="true" />
-              AI/ML ENGINEER · LUCKNOW
+              AI/ML ENGINEER · NOIDA
             </motion.div>
 
             <h2 className="text-3xl sm:text-4xl md:text-6xl font-extrabold leading-tight tracking-tight">
@@ -729,7 +736,7 @@ export default function Portfolio() {
             Open to AI Engineer roles
           </h3>
           <p className="mt-3 text-sm sm:text-base text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
-            Based in Greater Noida, India — willing to relocate. Reach out for a role, collab, or to talk shop on RAG / fine-tuning.
+            Based in Noida, India — willing to relocate. Reach out for a role, collab, or to talk shop on RAG / fine-tuning.
           </p>
         </div>
 
@@ -764,7 +771,7 @@ export default function Portfolio() {
               </div>
               <div className="min-w-0">
                 <div className="text-[10px] font-mono tracking-widest text-gray-500 dark:text-gray-400">LOCATION</div>
-                <div className="text-sm font-medium text-gray-900 dark:text-gray-100">Lucknow, India</div>
+                <div className="text-sm font-medium text-gray-900 dark:text-gray-100">Noida, India</div>
               </div>
             </div>
 
@@ -944,21 +951,6 @@ function FloatingMetricCard({ label, title, detail, iconPath, position, delay, r
         <div className="text-sm font-semibold text-gray-900 dark:text-gray-100 leading-tight mt-0.5">{title}</div>
         <div className="text-xs font-mono text-gray-500 dark:text-gray-400 mt-0.5">{detail}</div>
       </div>
-    </motion.div>
-  );
-}
-
-function SectionTitle({ title, subtitle }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      initial={reduce ? false : { y: 30, opacity: 0 }}
-      whileInView={{ y: 0, opacity: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.3, ease: "easeOut" }}
-    >
-      <h3 className="text-xl sm:text-2xl font-bold dark:text-gray-100">{title}</h3>
-      <p className="text-sm text-gray-500 mt-1 dark:text-gray-400">{subtitle}</p>
     </motion.div>
   );
 }

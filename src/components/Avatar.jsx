@@ -12,12 +12,12 @@ export default function Avatar({ className = '', title = 'Utkarsh Singh' }) {
       <title>{title}</title>
       <defs>
         <radialGradient id="av-bg" cx="50%" cy="35%">
-          <stop offset="0%" stopColor="#1e293b" />
-          <stop offset="100%" stopColor="#0f172a" />
+          <stop offset="0%" stopColor="#312e81" />
+          <stop offset="100%" stopColor="#0a0820" />
         </radialGradient>
         <linearGradient id="av-ring" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#34d399" />
-          <stop offset="100%" stopColor="#10b981" />
+          <stop offset="0%" stopColor="#a78bfa" />
+          <stop offset="100%" stopColor="#8b5cf6" />
         </linearGradient>
         <linearGradient id="av-face" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#fde68a" />
@@ -27,7 +27,7 @@ export default function Avatar({ className = '', title = 'Utkarsh Singh' }) {
 
       <circle cx="60" cy="60" r="58" fill="url(#av-bg)" />
 
-      <g stroke="#34d399" strokeWidth="0.3" opacity="0.18">
+      <g stroke="#a78bfa" strokeWidth="0.3" opacity="0.18">
         <line x1="0" y1="20" x2="120" y2="20" />
         <line x1="0" y1="40" x2="120" y2="40" />
         <line x1="0" y1="60" x2="120" y2="60" />
@@ -40,7 +40,7 @@ export default function Avatar({ className = '', title = 'Utkarsh Singh' }) {
         <line x1="100" y1="0" x2="100" y2="120" />
       </g>
 
-      <g stroke="#34d399" strokeWidth="0.6" fill="none" opacity="0.5">
+      <g stroke="#a78bfa" strokeWidth="0.6" fill="none" opacity="0.5">
         <circle cx="60" cy="60" r="40" />
         <circle cx="60" cy="60" r="48" />
       </g>
@@ -52,19 +52,19 @@ export default function Avatar({ className = '', title = 'Utkarsh Singh' }) {
         fill="#1f2937"
       />
 
-      <circle cx="52" cy="65" r="1.8" fill="#0f172a" />
-      <circle cx="68" cy="65" r="1.8" fill="#0f172a" />
+      <circle cx="52" cy="65" r="1.8" fill="#0a0820" />
+      <circle cx="68" cy="65" r="1.8" fill="#0a0820" />
 
       <path
         d="M 52 78 Q 60 81 68 78"
-        stroke="#0f172a"
+        stroke="#0a0820"
         strokeWidth="1.4"
         fill="none"
         strokeLinecap="round"
       />
 
       <circle cx="60" cy="60" r="56" fill="none" stroke="url(#av-ring)" strokeWidth="2" />
-      <circle cx="60" cy="60" r="59" fill="none" stroke="#10b981" strokeWidth="0.5" opacity="0.4" />
+      <circle cx="60" cy="60" r="59" fill="none" stroke="#8b5cf6" strokeWidth="0.5" opacity="0.4" />
     </svg>
   );
 }
