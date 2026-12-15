@@ -2,38 +2,22 @@
 <html lang="en">
 
 <head>
-  <!-- ====== SEO / OpenGraph / Favicons (paste into <head> in index.html) ====== -->
   <title>Utkarsh Singh — AI/ML Engineer</title>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
 
-  <!-- Resolve the theme before first paint so dark-mode users never see a white flash. -->
   <script>
-    (function () {
-      try {
-        var stored = localStorage.getItem('theme');
-        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        document.documentElement.classList.toggle('dark', theme === 'dark');
-        document.documentElement.style.colorScheme = theme;
-      } catch (e) { /* private mode / storage blocked - fall back to light */ }
-    })();
+    try {
+      const lighting = localStorage.getItem('lighting');
+      if (['day', 'dusk', 'night'].includes(lighting)) document.documentElement.dataset.theme = lighting;
+    } catch { /* use daylight */ }
   </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" />
-  </noscript>
-
+  <link rel="preload" href="/typing.webp" as="image" />
   <meta name="description"
     content="Utkarsh Singh — AI/ML Engineer at Cellogen Therapeutics. Production GenAI — multi-portal RAG, LoRA-fine-tuned biomedical LLMs (BioMistral-7B), multi-LLM routing, and GPU-served inference." />
   <meta name="keywords"
     content="Utkarsh Singh, AI/ML Engineer, machine learning engineer, RAG, LoRA, PEFT, FAISS, MedCPT, BioMistral, GenAI, fine-tuning, LLM evaluation, portfolio" />
   <link rel="canonical" href="https://utkarsh-portfolio-three.vercel.app/" />
-
-  <!-- Theme color -->
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -58,8 +42,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#fbfafd" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0a0913" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#dae4f0" />
 
   <script type="application/ld+json">
       {

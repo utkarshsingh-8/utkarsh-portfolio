@@ -1,17 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="u-grad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#10b981"/>
-    </linearGradient>
-    <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#34d399" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0.2"/>
+    <linearGradient id="key" x2="0" y2="1">
+      <stop stop-color="#59595c"/>
+      <stop offset=".18" stop-color="#353536"/>
+      <stop offset="1" stop-color="#232224"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#0f172a"/>
-  <rect x="2" y="2" width="60" height="60" rx="13" fill="none" stroke="url(#ring-grad)" stroke-width="1"/>
-  <path d="M 20 16 L 20 36 Q 20 46 32 46 Q 44 46 44 36 L 44 16"
-        stroke="url(#u-grad)" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <circle cx="51" cy="13" r="3" fill="#34d399"/>
+  <rect width="64" height="64" rx="14" fill="#100f13"/>
+  <rect x="4" y="3" width="56" height="49" rx="11" fill="url(#key)"/>
+  <path d="M13 15v15q0 10 8 10t8-10V15M51 21c-1-8-15-8-15 0s15 5 15 13c0 8-14 9-16 0" fill="none" stroke="#f3f2ef" stroke-width="4.5"/>
 </svg>
