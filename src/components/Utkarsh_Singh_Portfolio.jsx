@@ -1,3 +1,4 @@
+import Utko from './Utko';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useMotionValueEvent, MotionConfig, useReducedMotion } from 'framer-motion';
 import { PiArrowRight, PiArrowsLeftRight } from 'react-icons/pi';
@@ -134,6 +135,11 @@ export default function Portfolio() {
           play={() => { close(); play(); }} chat={() => { close(); setChat(true); }} />}
         {dialog === 'contact' && <ContactForm onClose={close} />}
         {dialog && typeof dialog === 'object' && <ProjectDetails project={dialog} onClose={close} />}
+        <button className="utko-launch" aria-label="Ask UTKO, Utkarsh’s AI assistant" aria-haspopup="dialog"
+          title="Ask UTKO" onClick={() => { pause(); setChat(true); }}>
+          <Utko />
+          <span aria-hidden="true">{[8, 16, 11, 6].map(h => <i key={h} style={{ height: h }} />)}</span>
+        </button>
         {chat !== null && <Suspense fallback={null}><ChatPanel open={chat} onClose={() => setChat(false)} /></Suspense>}
       </div>
     </MotionConfig>

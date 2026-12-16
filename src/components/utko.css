@@ -1,0 +1,81 @@
+.utko-launch {
+  position: absolute; z-index: 11; right: var(--gutter); top: 76px;
+  display: grid; justify-items: center; gap: 7px; width: 56px;
+}
+.utko { width: 100%; filter: drop-shadow(0 5px 4px #12102324); }
+.utko-launch span {
+  width: 36px; height: 36px; border-radius: 50%; background: white; color: #201d27;
+  box-shadow: 0 6px 18px #20193422; display: flex; align-items: center; justify-content: center; gap: 2px;
+}
+.utko-launch i { width: 3px; border-radius: 4px; background: currentColor; }
+.utko-launch:hover span { background: #e1ff85; }
+.utko-panel {
+  position: fixed; inset: auto var(--gutter) 4vh auto; margin: 0; padding: 0; border: none;
+  width: min(405px, 94vw); max-width: none; max-height: none; border-radius: 26px;
+  background: rgb(var(--surface)); color: rgb(var(--ink)); box-shadow: 0 24px 80px #13102942;
+  font-size: 14px; line-height: 1.5;
+}
+.utko-panel::backdrop { background: #11102438; }
+.utko-shell { display: flex; flex-direction: column; height: min(670px, 91dvh); }
+.utko-shell header, .utko-shell form, .utko-shell nav { display: flex; align-items: center; gap: 8px; }
+.utko-shell header { padding: 12px 16px; border-bottom: 1px solid rgb(var(--ink) / .1); }
+.utko-shell header div { margin-right: auto; }
+.utko-shell h2 { font: 800 20px/1 var(--display); letter-spacing: -.04em; }
+.utko-shell small { display: block; color: rgb(var(--ink-muted)); font-size: 12px; }
+.utko-shell .utko { width: 38px; margin-right: 5px; }
+.utko-shell button { display: grid; place-items: center; border-radius: 99px; }
+.utko-shell button:disabled { opacity: .42; }
+.utko-shell button:hover:not(:disabled), .utko-shell button[aria-pressed=true] { background: rgb(var(--accent) / .14); }
+.utko-shell button:has(svg) { width: 36px; height: 36px; font-size: 18px; }
+.utko-log { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px; scrollbar-width: thin; }
+.utko-bubble {
+  margin-bottom: 12px; width: fit-content; max-width: 90%; white-space: pre-wrap; overflow-wrap: anywhere;
+  background: rgb(var(--ink) / .065); padding: 12px 15px; border-radius: 18px 18px 18px 4px;
+}
+.utko-bubble.user { margin-left: auto; background: #5c41ce; color: white; border-radius: 18px 18px 4px; }
+.utko-bubble small { margin-bottom: 5px; font-weight: 600; }
+.utko-bubble button:has(svg) { margin: 3px 0 -6px -6px; width: 30px; height: 30px; font-size: 15px; }
+.utko-prompts { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+.utko-prompts button { border: 1px solid rgb(var(--accent) / .36); color: rgb(var(--accent)); padding: 8px 12px; font-size: 13px; }
+.utko-shell footer { padding: 10px 16px 16px; }
+.utko-shell form { background: rgb(var(--ink) / .06); border-radius: 30px; padding: 7px; gap: 3px; }
+.utko-shell form:focus-within { box-shadow: 0 0 0 1px rgb(var(--accent)); }
+.utko-shell form input { flex: 1; min-width: 0; background: transparent; padding-left: 10px; font-size: 16px; outline: none; }
+.utko-shell form button:last-child { background: rgb(var(--ink)); color: rgb(var(--surface)); }
+.utko-shell form button:last-child:hover:not(:disabled) { background: #5c41ce; color: white; }
+.utko-shell nav { justify-content: space-around; margin-top: 14px; font-size: 12px; }
+.utko-shell a:hover { text-decoration: underline; }
+.utko-dots { display: flex; gap: 4px; padding: 12px; }
+.utko-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgb(var(--accent)); }
+@media (prefers-reduced-motion: no-preference) {
+  .utko-launch .utko { animation: utko-hover 3s ease-in-out infinite; }
+  .utko-launch:hover i, .utko-dots i, .utko-thinking { animation: utko-pulse .65s ease-in-out infinite alternate; }
+  .utko-launch i:nth-child(2), .utko-dots i:nth-child(2) { animation-delay: -.4s; }
+  .utko-launch i:nth-child(3), .utko-dots i:nth-child(3) { animation-delay: -.2s; }
+  .utko-panel[open], .utko-bubble { animation: utko-enter .24s ease-out; }
+  @keyframes utko-enter { from { opacity: 0; translate: 0 10px; } }
+  @keyframes utko-hover { 50% { translate: 0 -5px; } }
+  @keyframes utko-pulse { to { opacity: .45; scale: 1 .45; } }
+}
+@media (max-width: 760px), (max-height: 680px) {
+  .utko-launch { width: 43px; top: 60px; bottom: auto; gap: 2px; }
+  .utko-launch span { width: 28px; height: 28px; }
+  .utko-panel { inset: auto 3vw 2dvh auto; }
+  .utko-shell { height: min(690px, 95dvh); }
+}
+@media (max-height: 500px) {
+  .utko-launch { right: 25%; top: 4px; }
+  .utko-launch span { display: none; }
+  .utko-launch .utko { width: 31px; }
+  .utko-shell header, .utko-shell footer { padding-block: 4px; }
+  .utko-shell .utko { width: 25px; }
+}
+@media (max-width: 760px) and (min-height: 501px) {
+  .portfolio:has(.scene-home) .utko-launch { left: var(--gutter); right: auto; }
+}
+@media (min-height: 665px) {
+  .utko-welcome { text-align: center; margin: 8px 0 18px; }
+  .utko-welcome .utko { width: 64px; margin: auto; }
+  .utko-welcome strong { display: block; font: 700 24px var(--display); letter-spacing: -.045em; margin-top: 12px; }
+}
+@media (max-height: 664px) { .utko-welcome { display: none; } }

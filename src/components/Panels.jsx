@@ -44,7 +44,7 @@ export function Menu({ go, close, current, play, chat }) {
       </nav>
       <div className="actions">
         <button className="pill" onClick={play}><PiPlayFill /> Play tour</button>
-        <button className="pill hollow" onClick={chat}>Ask my AI</button>
+        <button className="pill hollow" onClick={chat}>Ask UTKO · AI</button>
       </div>
       <Links />
     </Panel>

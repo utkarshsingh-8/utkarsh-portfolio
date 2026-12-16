@@ -70,11 +70,12 @@ export default async function handler(req) {
   }
 
   try {
-    const modelMessages = await convertToModelMessages(body.messages);
+    const modelMessages = await convertToModelMessages(body.messages.filter(m => m.role === "assistant" || m.role === "user").slice(-16));
     const result = streamText({
       model: groq('llama-3.3-70b-versatile'),
       system: SYSTEM_PROMPT,
       messages: modelMessages,
+      maxOutputTokens: 450,
       temperature: 0.5,
     });
     return result.toUIMessageStreamResponse();
