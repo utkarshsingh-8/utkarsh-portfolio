@@ -57,7 +57,7 @@ function ProjectIndex({ step, jump }) {
   );
 }
 
-export function Work({ step, jump, onDetails }) {
+export function Work({ step, position, jump, onDetails }) {
   const project = projects[step];
   const privateProject = project.link.startsWith('mailto:');
   return (
@@ -73,7 +73,7 @@ export function Work({ step, jump, onDetails }) {
             <button
               key={item.title}
               className="wp-display"
-              style={{ '--offset': index - step }}
+              style={{ '--offset': index - position, '--depth': Math.abs(index - position) }}
               tabIndex={index === step ? 0 : -1}
               aria-hidden={index !== step}
               aria-label={'View case study for ' + item.title}
@@ -120,10 +120,10 @@ export function Work({ step, jump, onDetails }) {
   );
 }
 
-export function Path({ step, jump }) {
+export function Path({ step, position, jump }) {
   const current = milestones[step];
   return (
-    <div className="wp-scene wp-path" style={{ '--step': step }}>
+    <div className="wp-scene wp-path" style={{ '--step': position }}>
       <SceneHeading label="The path">Where I’ve been.</SceneHeading>
       <div className="wp-art">
         <div className="wp-landmarks">

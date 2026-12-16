@@ -55,6 +55,7 @@
 
 /* All prop offsets and sizes are relative to the standing avatar's height. */
 .craft-stage {
+  translate: 0 calc(-12vh * var(--drift, 0));
   position: absolute;
   inset: 0;
   pointer-events: none;

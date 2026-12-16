@@ -1,6 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'framer-motion';
+import { useMotionValueEvent, MotionConfig, useReducedMotion } from 'framer-motion';
 import { PiArrowRight, PiArrowsLeftRight } from 'react-icons/pi';
+import { FiVolume2, FiVolumeX } from 'react-icons/fi';
+import { isMuted, toggleMute } from './keySound';
 import PortfolioHero from './PortfolioHero';
 import Craft from './Craft';
 import { Work, Path } from './Work';
@@ -54,15 +56,54 @@ function Contact({ open }) {
   );
 }
 
+function Scenes({ camera, index, reduced, seek, go, pause, setDialog }) {
+  const [frame, setFrame] = useState(camera.get());
+  useMotionValueEvent(camera, 'change', setFrame);
+  const position = reduced ? index : Math.max(0, Math.min(stops.length - 1, frame));
+  const active = Math.round(position);
+  // Keep both chapters mounted only during their shared transition.
+  const visible = new Set([stops[Math.floor(position)].id, stops[Math.ceil(position)].id]);
+  return (
+    <main>
+      {[...visible].map(id => {
+        const start = firstStop(id);
+        const { name, durations } = stops[start];
+        const local = Math.max(0, Math.min(durations.length - 1, position - start));
+        const step = Math.round(local);
+        const jump = n => seek(start + n);
+        const distance = position - start - local;
+        const fade = Math.abs(distance);
+        const drift = local - step;
+        const style = {
+          opacity: 1 - fade * fade * (3 - 2 * fade),
+          transform: distance ? `translate3d(0,${-distance * 24}vh,0) scale(${1 - distance * .14})` : undefined,
+          '--drift': drift * (1 - 2 * Math.abs(drift)),
+        };
+        return (
+          <section key={id} className={'scene scene-' + id} aria-label={name}
+            inert={stops[active].id !== id} style={style}>
+          {id === 'home' && <PortfolioHero {...{step, jump, go, reduced, position}} />}
+          {id === 'about' && <About />}
+          {(id === 'craft' || id === 'ai') && <Craft ai={id === 'ai'} {...{step, jump}} />}
+          {id === 'projects' && <Work {...{step, position: local, jump}} onDetails={item => { pause(); setDialog(item); }} />}
+          {id === 'experience' && <Path {...{step, position: local, jump}} />}
+          {id === 'contact' && <Contact open={() => { pause(); setDialog('contact'); }} />}
+          </section>
+        );
+      })}
+    </main>
+  );
+}
+
 export default function Portfolio() {
-  const { index, seek, playing, pause, play } = useStoryboard();
+  const reduced = useReducedMotion();
+  const { index, camera, seek, playing, pause, play } = useStoryboard(reduced);
   const [dialog, setDialog] = useState(null);
   const [chat, setChat] = useState(null);
+  const [muted, setMuted] = useState(isMuted);
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'day');
-  const reduced = useReducedMotion();
-  const { id, step, index: chapter, name } = stops[index];
+  const chapter = stops[index].index;
   const go = destination => seek(firstStop(destination));
-  const jump = n => seek(index - step + n);
   const close = () => setDialog(null);
 
   useEffect(() => {
@@ -78,28 +119,17 @@ export default function Portfolio() {
       <div className="portfolio">
         <header className="site-header">
           <button className="us-key" aria-label="Go home" onClick={() => go('home')}>US</button>
+          <button className="sound-toggle" aria-label="Keyboard sound" aria-pressed={!muted}
+            title={muted ? 'Unmute keyboard' : 'Mute keyboard'} onClick={() => setMuted(toggleMute())}>
+            {muted ? <FiVolumeX /> : <FiVolume2 />}
+          </button>
           <button className="site-name" onClick={() => go('home')}>Utkarsh Singh</button>
           <button className="menu-toggle" onClick={() => { pause(); setDialog('menu'); }} aria-haspopup="dialog">
             Menu <span aria-hidden="true" />
           </button>
         </header>
-        <main>
-          <AnimatePresence initial={false}>
-            <motion.section key={id} className={'scene scene-' + id} aria-label={name}
-              initial={{ opacity: 0, y: reduced ? 0 : 20 }}
-              animate={{ opacity: 1, y: 0, transition: { duration: reduced ? 0 : .52, delay: reduced ? 0 : id === 'about' ? .46 : .2 } }}
-              exit={{ opacity: 0, y: reduced ? 0 : -12, pointerEvents: 'none',
-                transition: { delay: !reduced && id === 'home' ? .36 : 0, duration: reduced ? 0 : .28 } }}>
-              {id === 'home' && <PortfolioHero {...{step, jump, go, reduced}} />}
-              {id === 'about' && <About />}
-              {(id === 'craft' || id === 'ai') && <Craft ai={id === 'ai'} {...{step, jump}} />}
-              {id === 'projects' && <Work {...{step, jump}} onDetails={item => { pause(); setDialog(item); }} />}
-              {id === 'experience' && <Path {...{step, jump}} />}
-              {id === 'contact' && <Contact open={() => { pause(); setDialog('contact'); }} />}
-            </motion.section>
-          </AnimatePresence>
-        </main>
-        <Timeline {...{index, playing, pause, seek, theme, reduced}} changeTheme={setTheme} />
+        <Scenes {...{camera, index, reduced, seek, go, pause, setDialog}} />
+        <Timeline {...{camera, index, playing, pause, seek, theme, reduced}} changeTheme={setTheme} />
         {dialog === 'menu' && <Menu go={go} close={close} current={chapter}
           play={() => { close(); play(); }} chat={() => { close(); setChat(true); }} />}
         {dialog === 'contact' && <ContactForm onClose={close} />}

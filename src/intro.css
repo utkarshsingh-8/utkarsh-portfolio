@@ -1,0 +1,54 @@
+/* The name assembles while the application and its hero assets load. */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  gap: .23em;
+  font: 700 min(10.8vw, 15vh, 100px)/1 Arial, sans-serif;
+  background: linear-gradient(#dae4f0,#f1ece3);
+  animation: reveal-site .38s 1.12s both;
+}
+[data-theme=night] #intro { background: linear-gradient(#121d37,#20202e); }
+[data-theme=dusk] #intro { background: linear-gradient(#cfbfda,#fae5dd); }
+#intro div { display: flex; justify-content: center; gap: .074em; perspective: 10em; }
+#intro i {
+  --body: #c8bfb1;
+  --face: #f4eee4;
+  --foot: #726b65;
+  display: grid;
+  place-items: center;
+  width: 1em;
+  height: .86em;
+  padding-bottom: .12em;
+  color: #211f1d;
+  font-style: normal;
+  border-radius: .14em;
+  background: linear-gradient(110deg, var(--body),var(--face) 56%,var(--body));
+  box-shadow: inset 0 -.06em .08em #0001, 0 .08em 0 -.036em var(--foot), 0 .18em .19em -.08em #19113057;
+  animation: key-arrive .56s calc(var(--i)*.032s) both, key-release .44s 1.08s both;
+}
+#intro i::before {
+  content: attr(data-key);
+  font-size: .36em;
+  width: 2.22em;
+  line-height: 1.73;
+  text-align: center;
+  background: var(--face);
+  border-radius: .3em;
+  box-shadow: inset 0 .05em .12em #0001, 0 .015em .06em #fff6;
+}
+#intro i:first-child { --body:#4b2db4; --face:#7753f5; --foot:#271665; color:white; }
+#intro div+div i:first-child { --body:#111016; --face:#302f32; --foot:#100f14; }
+#intro div+div i:last-child { --body:#a1bf34; --face:#d1f353; --foot:#647b19; }
+@keyframes key-arrive {
+  from { opacity: 0; transform: translate3d(var(--x),var(--y),2em) rotate(var(--spin)) rotateX(65deg); }
+  68% { opacity: 1; transform: translateY(.065em) rotateX(14deg); }
+  to { transform: rotateX(14deg); }
+}
+@keyframes key-release {
+  from { translate: 0 0; }
+  to { translate: var(--x) var(--y); rotate: var(--spin); }
+}
+@keyframes reveal-site { to { opacity: 0; visibility: hidden; } }

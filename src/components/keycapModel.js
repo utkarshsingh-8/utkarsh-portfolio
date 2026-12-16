@@ -1,3 +1,4 @@
+import { spriteRenderer } from './keycapSprites';
 import {
   BufferGeometry, CanvasTexture, Float32BufferAttribute, Mesh, PerspectiveCamera,
   Scene, ShaderMaterial, Vector3, WebGLRenderer,
@@ -118,37 +119,9 @@ function swatch(hex) {
   return new Vector3(hex >> 16, hex >> 8 & 255, hex & 255).divideScalar(255);
 }
 
-// Two poses baked from the model below. Keep the motion path and hit-testing
-// intact on phones and embedded browsers that cannot create a WebGL context.
-function spriteRenderer(canvas, redraw) {
-  const ctx = canvas.getContext('2d');
-  const atlas = new Image();
-  atlas.onload = redraw;
-  atlas.src = new URL('./keycaps.webp', import.meta.url).href;
-  return {
-    resize(width, height) {
-      canvas.width = width;
-      canvas.height = height;
-      ctx.setTransform(width / 1600, 0, 0, height / 1200, 0, 0);
-    },
-    update(index, x, y, size, pitch, yaw, roll, depth, t) {
-      if (!index) ctx.clearRect(0, 0, 1600, 1200);
-      if (!atlas.naturalWidth) return;
-      const side = size * 1.6;
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.rotate(-roll * t);
-      ctx.drawImage(atlas, index * 320, t < .48 ? 0 : 320, 320, 320, -side / 2, -side / 2, side, side);
-      ctx.restore();
-    },
-    render() {},
-    dispose() { atlas.onload = null; },
-  };
-}
-
 export function createKeycaps(canvas, caps, redraw) {
   const context = canvas.getContext('webgl2', { alpha: true, antialias: true });
-  if (!context) return spriteRenderer(canvas, redraw);
+  if (!context) return spriteRenderer(canvas, caps, redraw);
   const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   const scene = new Scene();
   const distance = 2700;

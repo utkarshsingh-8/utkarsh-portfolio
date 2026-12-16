@@ -1,5 +1,6 @@
+import { keyClick } from './keySound';
 import { useEffect, useRef } from 'react';
-import { createKeycaps } from './keycapModel';
+import { spriteRenderer } from './keycapSprites';
 
 // Poses are authored on the reference's 1600 × 1200 stage. The avatar already
 // includes the purple U, so the top row starts on its second key.
@@ -22,7 +23,7 @@ function smooth(value) {
   return t * t * (3 - 2 * t);
 }
 
-export default function Keycaps({ progress = 0, departure = 0, reduced = false }) {
+export default function Keycaps({ createKeycaps = spriteRenderer, progress = 0, departure = 0, reduced = false }) {
   const canvas = useRef(null);
   const state = useRef({ progress, departure, reduced });
   const redraw = useRef(null);
@@ -39,6 +40,8 @@ export default function Keycaps({ progress = 0, departure = 0, reduced = false }
     const target = { x: 0, y: 0 };
     const keys = caps.map(() => ({ x: 0, y: 0, size: 0, press: -Infinity }));
     const start = performance.now();
+    const lightweight = createKeycaps === spriteRenderer;
+    let lastPaint = 0;
     let frame = 0;
     let visible = true;
     let inset = false;
@@ -46,6 +49,13 @@ export default function Keycaps({ progress = 0, departure = 0, reduced = false }
     function paint(now) {
       frame = 0;
       const { progress, reduced, departure } = state.current;
+      // Limit idle drift on small screens, leaving presses and assembly at full rate.
+      if (lightweight && !reduced && progress === 0 && !departure && now - lastPaint < 31
+        && !keys.some(key => now - key.press < 300)) {
+        schedule();
+        return;
+      }
+      lastPaint = now;
       const time = reduced ? 0 : (now - start) / 1000;
       let moving = !reduced && progress < 1;
       const out = smooth(departure);
@@ -89,7 +99,8 @@ export default function Keycaps({ progress = 0, departure = 0, reduced = false }
     }
 
     function point(e) {
-      if (!visible || state.current.reduced || document.querySelector('dialog[open], [aria-modal="true"]')) return;
+      if (!visible || element.closest('[inert]') || document.querySelector('dialog[open], [aria-modal="true"]')) return;
+      if (e.target.closest?.('button, a, input, textarea, select, [contenteditable]')) return;
       const rect = element.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const x = (e.clientX - rect.left) / rect.width;
@@ -99,6 +110,8 @@ export default function Keycaps({ progress = 0, departure = 0, reduced = false }
       if (e.type === 'pointerdown') {
         const hit = keys.findLast(k => Math.abs(1600 * x - k.x) < k.size * .55 && Math.abs(1200 * y - k.y) < k.size * .44);
         if (hit) {
+          keyClick();
+          if (state.current.reduced) return;
           hit.press = performance.now();
           schedule();
         }
@@ -106,21 +119,25 @@ export default function Keycaps({ progress = 0, departure = 0, reduced = false }
     }
 
     function pressLetter(e) {
-      if (!visible || state.current.reduced || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+      if (!visible || element.closest('[inert]') || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
       if (e.target.closest?.('input, textarea, select, [contenteditable]') ||
           document.querySelector('dialog[open], [aria-modal="true"]')) return;
+      let matched = false;
       caps.forEach(({ letter }, i) => {
         if (e.key.length === 1 && letter.includes(e.key.toUpperCase())) {
+          matched = true;
+          if (state.current.reduced) return;
           keys[i].press = performance.now();
           schedule();
         }
       });
+      if (matched) keyClick();
     }
 
     const sizeObserver = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
       inset = height < window.innerHeight - 1;
-      const scale = Math.min(window.devicePixelRatio, 2, 2200 / Math.max(width, height));
+      const scale = Math.min(window.devicePixelRatio, lightweight ? 1.5 : 2, 2200 / Math.max(width, height));
       if (width && height) view.resize(Math.round(width * scale), Math.round(height * scale));
       schedule();
     });
@@ -145,6 +162,6 @@ export default function Keycaps({ progress = 0, departure = 0, reduced = false }
       window.removeEventListener('keydown', pressLetter);
       view.dispose();
     };
-  }, []);
+  }, [createKeycaps]);
   return <canvas ref={canvas} aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />;
 }

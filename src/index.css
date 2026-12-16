@@ -34,14 +34,15 @@
   --paper: #20202e;
   --accent: #af9aff;
 }
-html { scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: none; }
+html { scrollbar-width: none; overscroll-behavior: none; }
 html:has(dialog[open]) { overflow: hidden; }
 html::-webkit-scrollbar { display: none; }
 body { font-family: 'DM Sans Variable', sans-serif; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
 button, a { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 ::selection { background: #b9acf3; color: #101010; }
-.scroll-stop { height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; }
+.scroll-stop { height: min(60svh, 600px); }
+.scroll-stop:last-child { height: 100dvh; }
 .portfolio, .portfolio::before, .portfolio::after { position: fixed; inset: 0; overflow: hidden; }
 .portfolio { isolation: isolate; transition: color .45s; }
 .portfolio::before { content: ''; z-index: -2; background: #e6e8eb url('/day.png') center / 100% 100%; }
@@ -356,4 +357,20 @@ dialog[aria-labelledby=chat-title] :focus-visible { outline-color: rgb(var(--acc
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.sound-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  font-size: 17px;
+}
+.sound-toggle:hover { color: var(--accent); }
+@media (max-width: 740px) {
+  .sound-toggle { width: 34px; height: 34px; margin-left: 5px; font-size: 15px; }
 }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { useMotionValue, useSpring } from 'framer-motion';
 import { stops } from '../data/timeline';
 
 const clamp = n => Math.max(0, Math.min(n, stops.length - 1));
@@ -7,31 +8,78 @@ const currentRoute = () => {
   return clamp(stops.findIndex(s => s.hash === (route === 'skills' ? 'craft' : route)));
 };
 
-export default function useStoryboard() {
+export default function useStoryboard(reduced) {
   const [index, setIndex] = useState(currentRoute);
   const [playing, setPlaying] = useState(false);
+  const targetPosition = useMotionValue(index);
+  const camera = useSpring(targetPosition, { stiffness: 175, damping: 27, restDelta: .0005, restSpeed: .005 });
   const seek = useCallback((value, autoplay = false) => {
     const next = clamp(value);
     setPlaying(autoplay);
     setIndex(next);
-    const target = document.querySelectorAll('.scroll-stop')[next];
-    window.scrollTo({ top: target.offsetTop, behavior: 'instant' });
-  }, []);
+    // Direct chapter links should skip the intervening scenes.
+    if (reduced || Math.abs(next - camera.get()) > 1.1) camera.jump(next);
+    targetPosition.set(next);
+    window.scrollTo({ top: document.querySelectorAll('.scroll-stop')[next].offsetTop, behavior: 'instant' });
+  }, [camera, targetPosition, reduced]);
 
   useLayoutEffect(() => {
-    const restore = () => seek(currentRoute());
+    const rail = document.querySelector('.scroll-rail');
+    const stride = () => rail.firstElementChild.getBoundingClientRect().height;
+    let timer;
+    let touching = false;
+    let anchor = currentRoute();
+    const restore = () => {
+      anchor = currentRoute();
+      seek(anchor);
+    };
+    const settle = () => {
+      if (touching) return;
+      const value = targetPosition.get();
+      if (Number.isInteger(value)) return;
+      const delta = value - anchor;
+      // A single mouse notch should still advance on tall displays.
+      const next = Math.abs(delta) > .1 && Math.abs(delta) < 1
+        ? anchor + Math.sign(delta) : Math.round(value);
+      seek(next);
+      anchor = next;
+    };
     const onScroll = () => {
-      const height = document.querySelector('.scroll-stop').clientHeight;
-      setIndex(clamp(Math.round(window.scrollY / height)));
+      clearTimeout(timer);
+      const height = stride();
+      const value = clamp(window.scrollY / height);
+      const nearest = Math.round(value);
+      if (Math.abs(value - nearest) * height < 1) {
+        anchor = nearest;
+        targetPosition.set(nearest);
+      } else {
+        targetPosition.set(value);
+        timer = setTimeout(settle, 230);
+      }
+      setIndex(nearest);
+    };
+    const start = () => { touching = true; };
+    const end = () => {
+      touching = false;
+      clearTimeout(timer);
+      timer = setTimeout(settle, 230);
+    };
+    const pause = () => setPlaying(false);
+    let height = stride();
+    const resize = () => {
+      if (height === stride()) return;
+      height = stride();
+      seek(Math.round(targetPosition.get()));
     };
     restore();
-    window.addEventListener('scroll', onScroll);
-    window.addEventListener('hashchange', restore);
+    const events = { scroll: onScroll, hashchange: restore, resize, wheel: pause,
+      touchstart: start, touchmove: pause, touchend: end, touchcancel: end };
+    for (const [name, handler] of Object.entries(events)) window.addEventListener(name, handler, { passive: true });
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('hashchange', restore);
+      clearTimeout(timer);
+      for (const [name, handler] of Object.entries(events)) window.removeEventListener(name, handler);
     };
-  }, [seek]);
+  }, [seek, targetPosition]);
 
   useEffect(() => {
     const hash = index ? '#' + stops[index].hash : '';
@@ -56,41 +104,6 @@ export default function useStoryboard() {
   }, [index, seek]);
 
   useEffect(() => {
-    // Native scroll snapping can swallow a mouse-wheel notch on tall displays.
-    // Group a trackpad gesture and its inertial tail into a single step.
-    let last = 0;
-    let distance = 0;
-    let advanced = false;
-    function wheel(event) {
-      if (event.ctrlKey || event.defaultPrevented || !event.deltaY || document.querySelector('dialog[open]')) return;
-      for (let el = event.target; el && el !== document.body; el = el.parentElement) {
-        if (el.scrollHeight > el.clientHeight && getComputedStyle(el).overflowY === 'auto') {
-          const atEnd = event.deltaY > 0 ? el.scrollHeight - el.clientHeight - el.scrollTop < 1 : el.scrollTop <= 0;
-          if (!atEnd) return;
-        }
-      }
-      event.preventDefault();
-      if (event.timeStamp - last > 160 || event.deltaY * distance < 0) {
-        distance = 0;
-        advanced = false;
-      }
-      last = event.timeStamp;
-      distance += event.deltaY * (event.deltaMode ? 40 : 1);
-      if (!advanced && Math.abs(distance) >= 30) {
-        seek(currentRoute() + Math.sign(distance));
-        advanced = true;
-      }
-    }
-    const pause = () => setPlaying(false);
-    window.addEventListener('wheel', wheel, { passive: false });
-    window.addEventListener('touchmove', pause, { passive: true });
-    return () => {
-      window.removeEventListener('wheel', wheel);
-      window.removeEventListener('touchmove', pause);
-    };
-  }, [seek]);
-
-  useEffect(() => {
     if (!playing) return;
     const timer = window.setTimeout(() => {
       if (index === stops.length - 1) setPlaying(false);
@@ -99,5 +112,5 @@ export default function useStoryboard() {
     return () => window.clearTimeout(timer);
   }, [index, playing, seek]);
 
-  return { index, seek, playing, pause: () => setPlaying(false), play: () => seek(0, true) };
+  return { index, camera, seek, playing, pause: () => setPlaying(false), play: () => seek(0, true) };
 }
