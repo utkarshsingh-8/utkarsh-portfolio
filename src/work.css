@@ -357,8 +357,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/walk.webp') no-repeat 0% 0 / 800% 100%;
-  animation: wp-walk .68s steps(8) 1.25 forwards;
+  background: url('/walk.webp') no-repeat 0% 0 / 400% 100%;
+  animation: wp-walk .68s steps(4) 1.25 forwards;
 }
 .wp-walker::before {
   mask: none;
@@ -366,7 +366,7 @@
   opacity: .3;
   transform: matrix(1, 0, .24, .14, 0, 0);
 }
-@keyframes wp-walk { to { background-position-x: 114.285714%; } }
+@keyframes wp-walk { to { background-position-x: 133.333333%; } }
 .wp-milestone {
   width: 26.875%;
   padding: clamp(16px, 1.6vw, 38px);
@@ -484,5 +484,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .wp-scene *, .wp-scene ::before, .wp-scene ::after { transition: none; animation: none; }
-  .wp-walker::before, .wp-walker::after { background-position-x: 28.571429%; }
+  .wp-walker::before, .wp-walker::after { background-position-x: 33.333333%; }
 }

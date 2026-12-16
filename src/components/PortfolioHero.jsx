@@ -37,7 +37,7 @@ export default function PortfolioHero({ step, reduced, jump, go, position }) {
     if (!reduced && [.55, .83, .98].some(mark => before < mark && progress >= mark)) keyClick(true);
   }, [progress, reduced]);
 
-  const pose = progress < .23 ? 'typing' : progress < .75 ? 'headphones' : 'seated';
+  const pose = progress < .23 ? 'hero' : progress < .75 ? 'typing' : 'seated';
   const labels = clamp((.68 - progress) * 3);
   return (
     <div className="intro-scene" style={{ '--assembly': progress, '--departure': departure }}>
@@ -48,12 +48,11 @@ export default function PortfolioHero({ step, reduced, jump, go, position }) {
         <button ref={seat} className="hero-seat" onClick={() => { keyClick(); jump(1 - step); }}
           aria-label={step ? 'Return to floating keys' : 'Assemble the keyboard'}>
           <Avatar pose={pose} />
-          {pose === 'seated' && <span className="seat-legend" aria-hidden="true">U</span>}
         </button>
       </div>
       <div style={{ opacity: labels }} inert={!!step}>
         <div className="annotation">
-          <span>That’s me.</span><br />Headphones on, mid‑build.
+          <span>That’s me.</span><br />Utkarsh Singh.
         </div>
       </div>
       <div className="intro-caption" style={{ opacity: labels, translate: '0 ' + (-progress * 9) + 'vh' }} inert={!!step}>

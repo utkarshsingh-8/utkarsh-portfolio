@@ -93,10 +93,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .pose { position: absolute; inset: 0; height: 100%; width: 100%; opacity: 0; user-select: none; transition: opacity .09s; }
 .pose.active { opacity: 1; }
 .hero-seat { container-type: inline-size; }
-.seat-legend {
-  position: absolute; left: 47.5%; top: 77%; translate: -50% -50%;
-  font: 800 15cqw/1 var(--display); color: #f9f6ff; text-shadow: 0 1px 2px #452593;
-}
 .hero-seat:hover .active { filter: brightness(1.04); }
 .intro-caption { position: absolute; inset: 0; pointer-events: none; }
 .intro-caption button { pointer-events: auto; }
@@ -377,7 +373,7 @@ dialog[aria-labelledby=chat-title] :focus-visible { outline-color: rgb(var(--acc
 
 /* Anchor breathing at the waist so the key, laptop and legs stay still. */
 .avatar-base, .avatar-upper { position: absolute; inset: 0; pointer-events: none; }
-.pose img { width: 100%; height: 100%; }
+.pose img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 .avatar-base { clip-path: inset(33% 0 0); }
 .avatar-upper { clip-path: inset(0 0 66.9%); transform-origin: 50% 33%; }
 @media (prefers-reduced-motion: no-preference) {
