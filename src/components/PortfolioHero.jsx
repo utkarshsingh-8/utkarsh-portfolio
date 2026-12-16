@@ -37,7 +37,7 @@ export default function PortfolioHero({ step, reduced, jump, go, position }) {
     if (!reduced && [.55, .83, .98].some(mark => before < mark && progress >= mark)) keyClick(true);
   }, [progress, reduced]);
 
-  const pose = progress < .23 ? 'hero' : progress < .75 ? 'typing' : 'seated';
+  const pose = progress < .23 ? 'typing' : progress < .75 ? 'headphones' : 'seated';
   const labels = clamp((.68 - progress) * 3);
   return (
     <div className="intro-scene" style={{ '--assembly': progress, '--departure': departure }}>
