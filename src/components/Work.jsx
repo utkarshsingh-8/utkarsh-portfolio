@@ -58,12 +58,18 @@ function ProjectIndex({ step, jump }) {
 }
 
 export function Work({ step, position, jump, onDetails }) {
+  // One camera move per gap, with zero velocity at either resting pose.
+  const turn = Math.sin(Math.PI * position) ** 2;
   const project = projects[step];
   const privateProject = project.link.startsWith('mailto:');
   return (
-    <div className="wp-scene wp-work">
+    <div className="wp-scene wp-work" style={{ '--turn': turn }}>
       <SceneHeading label="Selected work">Things I’ve shipped.</SceneHeading>
       <div className="wp-art">
+        {projects.map((item, i) => (
+          <span key={item.cover} aria-hidden="true" className="wp-light"
+            style={{ '--glow': item.glow, opacity: Math.max(0, 1 - Math.abs(i - position)) * .48 }} />
+        ))}
         <span className="wp-outline" aria-hidden="true">{twoDigits(step + 1)}</span>
         <div className="wp-presenter">
           <img src="/presenting.webp" alt="" draggable="false" />
@@ -73,7 +79,7 @@ export function Work({ step, position, jump, onDetails }) {
             <button
               key={item.title}
               className="wp-display"
-              style={{ '--offset': index - position, '--depth': Math.abs(index - position) }}
+              style={{ '--offset': index - position, '--depth': Math.abs(index - position), '--glow': item.glow }}
               tabIndex={index === step ? 0 : -1}
               aria-hidden={index !== step}
               aria-label={'View case study for ' + item.title}

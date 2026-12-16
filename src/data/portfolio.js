@@ -8,6 +8,7 @@ export const projects = [
     title: 'CAR-T AI platform',
     category: 'Medical AI',
     cover: '/cellogen.webp',
+    glow: '#9955fa',
     summary: 'A medical search and Q&A platform for patients, clinicians and researchers working with CAR-T cell therapy.',
     details: [
       'Different readers need different sources. I built separate search indexes and model configurations for each of the three portals at Cellogen Therapeutics.',
@@ -22,6 +23,7 @@ export const projects = [
     title: 'RAG evaluation service',
     category: 'Search & retrieval',
     cover: '/retrieval.webp',
+    glow: '#298cff',
     summary: 'A search service that measures how well AI answers match the evidence in a public biomedical collection.',
     details: [
       'I combined keyword and vector search with a reranker. A streaming FastAPI endpoint returns answers alongside citations so readers can inspect the sources.',
@@ -35,6 +37,7 @@ export const projects = [
     title: 'E-commerce microservices',
     category: 'Backend engineering',
     cover: '/commerce.webp',
+    glow: '#ff822c',
     summary: 'Four independent services that handle products, carts, orders and payments for an online store.',
     details: [
       'I connected the services through RabbitMQ. Failed messages go to dead-letter queues so they can be inspected and processed again.',

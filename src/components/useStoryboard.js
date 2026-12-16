@@ -18,7 +18,9 @@ export default function useStoryboard(reduced) {
     setPlaying(autoplay);
     setIndex(next);
     // Direct chapter links should skip the intervening scenes.
-    if (reduced || Math.abs(next - targetPosition.get()) > 1.1) camera.jump(next);
+    const from = targetPosition.get();
+    const withinProjects = stops[next].id === 'projects' && stops[Math.round(from)].id === 'projects';
+    if (reduced || (!withinProjects && Math.abs(next - from) > 1.1)) camera.jump(next);
     targetPosition.set(next);
     window.scrollTo({ top: document.querySelectorAll('.scroll-stop')[next].offsetTop, behavior: 'instant' });
   }, [camera, targetPosition, reduced]);

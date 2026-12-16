@@ -1,3 +1,4 @@
+import Avatar from './Avatar';
 import { keyClick } from './keySound';
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { PiArrowDown } from 'react-icons/pi';
@@ -46,10 +47,7 @@ export default function PortfolioHero({ step, reduced, jump, go, position }) {
         </Suspense>
         <button ref={seat} className="hero-seat" onClick={() => { keyClick(); jump(1 - step); }}
           aria-label={step ? 'Return to floating keys' : 'Assemble the keyboard'}>
-          {['typing','headphones','seated'].map(name =>
-            <img key={name} alt="" src={'/' + name + '.webp'} draggable="false"
-              className={pose === name ? 'pose active' : 'pose'} fetchPriority={name === 'typing' ? 'high' : 'low'} />
-          )}
+          <Avatar pose={pose} reduced={reduced} />
           {pose === 'seated' && <span className="seat-legend" aria-hidden="true">U</span>}
         </button>
       </div>
