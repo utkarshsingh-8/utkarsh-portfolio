@@ -70,11 +70,11 @@ function Presenter({ ai, entries, step }) {
   const mirrored = !ai && step === 1;
   const symbols = (
     <>
-      {ai && <img className="craft-spark" src="/craft/spark.webp" alt="" />}
-      {ai && <img className="craft-star" src="/craft/star.webp" alt="" />}
+      {ai && <img className="craft-spark" src="/craft/spark.svg" alt="" />}
+      {ai && <img className="craft-star" src="/craft/star.svg" alt="" />}
       {entries.map(({ icon }, index) => {
         const slot = ai ? practiceSlots[step][index] : (index - step + entries.length) % entries.length;
-        return <img key={icon} alt="" className={`craft-slot-${slot}`} src={`/craft/${icon}.webp`} />;
+        return <img key={icon} alt="" className={`craft-slot-${slot}`} src={`/craft/${icon}.${ai ? "svg" : "webp"}`} />;
       })}
     </>
   );

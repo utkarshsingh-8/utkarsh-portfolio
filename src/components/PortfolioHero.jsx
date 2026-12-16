@@ -47,7 +47,7 @@ export default function PortfolioHero({ step, reduced, jump, go, position }) {
         </Suspense>
         <button ref={seat} className="hero-seat" onClick={() => { keyClick(); jump(1 - step); }}
           aria-label={step ? 'Return to floating keys' : 'Assemble the keyboard'}>
-          <Avatar pose={pose} reduced={reduced} />
+          <Avatar pose={pose} />
           {pose === 'seated' && <span className="seat-legend" aria-hidden="true">U</span>}
         </button>
       </div>

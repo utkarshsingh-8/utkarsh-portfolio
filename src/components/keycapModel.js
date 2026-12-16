@@ -51,15 +51,20 @@ function keyGeometry() {
 
 function label(letter) {
   const paper = document.createElement('canvas');
-  paper.width = paper.height = 256;
+  paper.width = paper.height = 512;
   const ctx = paper.getContext('2d');
+  ctx.scale(2, 2);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = '900 93px "Arial", sans-serif';
   ctx.fillStyle = 'white';
   ctx.lineWidth = 2;
-  ctx.fillText(letter, 128, 134, 120);
-  ctx.strokeText(letter, 128, 134, 120);
+  if (letter === 'K') {
+    ctx.fill(new Path2D('M96 99H112V127L138 99H159L129 130L161 168H140L118 141L112 147V168H96Z'));
+  } else {
+    ctx.fillText(letter, 128, 134, 120);
+    ctx.strokeText(letter, 128, 134, 120);
+  }
   const texture = new CanvasTexture(paper);
   texture.anisotropy = 8;
   return texture;
@@ -110,7 +115,7 @@ const fragmentShader = `
 `;
 
 const finishes = {
-  ivory: [0xe8e1d5, 0x787269, 0x231f1b, .12],
+  ivory: [0xf2ebdf, 0x787269, 0x231f1b, .12],
   black: [0x21201f, 0x15141e, 0xebe8e0, .95],
   lime: [0xcce865, 0x566919, 0x161a09, .1],
 };

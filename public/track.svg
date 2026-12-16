@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 104">
+  <defs>
+    <linearGradient id="rail" x2="0" y2="1"><stop stop-color="#9075ff"/><stop offset=".5" stop-color="#704eef"/><stop offset="1" stop-color="#5335cf"/></linearGradient>
+    <radialGradient id="ivory" cx=".32" cy=".23" r=".79"><stop stop-color="#fffdf5"/><stop offset=".64" stop-color="#eee7dc"/><stop offset="1" stop-color="#b8a99f"/></radialGradient>
+    <linearGradient id="block" x2=".65" y2="1"><stop stop-color="#a68aff"/><stop offset=".55" stop-color="#734bf0"/><stop offset="1" stop-color="#4321af"/></linearGradient>
+    <g id="point"><circle r="29" fill="url(#rail)"/><circle r="22" fill="url(#ivory)"/></g>
+    <g id="tick"><rect x="-15" y="-15" width="32" height="32" rx="5" fill="#4327a1"/><rect x="-16" y="-17" width="29" height="30" rx="5" fill="url(#block)"/></g>
+  </defs>
+  <path d="M0 45H1600V59H0Z" fill="url(#rail)"/>
+  <use href="#point" x="0" y="52"/><use href="#point" x="800" y="52"/><use href="#point" x="1600" y="52"/>
+  <use href="#tick" x="160" y="52"/><use href="#tick" x="640" y="52"/><use href="#tick" x="960" y="52"/><use href="#tick" x="1440" y="52"/>
+</svg>

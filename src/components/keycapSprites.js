@@ -23,11 +23,11 @@ export function spriteRenderer(canvas, caps, redraw) {
       const blend = fraction * fraction * (3 - 2 * fraction);
       if (blend < 1) {
         ctx.globalAlpha = 1 - blend;
-        ctx.drawImage(atlas, index * 320, 0, 320, 320, -side / 2, -side / 2, side, side);
+        ctx.drawImage(atlas, index * 448, 0, 448, 448, -side / 2, -side / 2, side, side);
       }
       if (blend > 0) {
         ctx.globalAlpha = blend;
-        ctx.drawImage(atlas, index * 320, 320, 320, 320, -side / 2, -side / 2, side, side);
+        ctx.drawImage(atlas, index * 448, 448, 448, 448, -side / 2, -side / 2, side, side);
       }
       ctx.restore();
     },

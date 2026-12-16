@@ -143,14 +143,14 @@ export function Path({ step, position, jump }) {
               tabIndex={-1}
               onClick={() => jump(index)}
             >
-              <img src="/marker.webp" alt="" draggable="false" />
+              <img src="/marker.svg" alt="" draggable="false" />
             </button>
           ))}
         </div>
         <div className="wp-track" aria-hidden="true">
           <div>
             {milestones.map((item) => (
-              <div key={item.company}><img src="/track.webp" alt="" draggable="false" /></div>
+              <div key={item.company}><img src="/track.svg" alt="" draggable="false" /></div>
             ))}
           </div>
         </div>

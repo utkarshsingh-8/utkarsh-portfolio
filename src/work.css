@@ -306,12 +306,7 @@
   overflow: hidden;
   margin-right: -1px;
 }
-.wp-track img {
-  width: 109.5%;
-  max-width: none;
-  transform: translateX(-5%) skewY(-1.2deg);
-  clip-path: polygon(0 24%, 40% 24%, 40% 6%, 60% 6%, 60% 34%, 100% 34%, 100% 100%, 0 100%);
-}
+.wp-track img { width: 100%; }
 .wp-landmarks {
   position: absolute;
   left: 66%;
@@ -339,14 +334,14 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: url('/marker.webp') center / contain no-repeat;
+  background: url('/marker.svg') center / contain no-repeat;
   mask-image: linear-gradient(black 42%, transparent 42% 95%, black 95%);
 }
 .wp-marker:nth-child(2)::after { filter: brightness(.46) hue-rotate(70deg) saturate(4.3); }
 .wp-marker:nth-child(3)::after { filter: brightness(.68) hue-rotate(157deg) saturate(2.9); }
 .wp-marker:nth-child(4)::after { filter: hue-rotate(-115deg) saturate(2.1) brightness(1.15); }
 .wp-marker::before {
-  mask-image: url('/marker.webp');
+  mask-image: url('/marker.svg');
   transform: matrix(1, 0, .39, .14, 0, 0);
 }
 .wp-walker {
