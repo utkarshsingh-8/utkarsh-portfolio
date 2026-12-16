@@ -12,13 +12,13 @@ export default function useStoryboard(reduced) {
   const [index, setIndex] = useState(currentRoute);
   const [playing, setPlaying] = useState(false);
   const targetPosition = useMotionValue(index);
-  const camera = useSpring(targetPosition, { stiffness: 175, damping: 27, restDelta: .0005, restSpeed: .005 });
+  const camera = useSpring(targetPosition, { stiffness: 132, damping: 23, restDelta: .0005, restSpeed: .005 });
   const seek = useCallback((value, autoplay = false) => {
     const next = clamp(value);
     setPlaying(autoplay);
     setIndex(next);
     // Direct chapter links should skip the intervening scenes.
-    if (reduced || Math.abs(next - camera.get()) > 1.1) camera.jump(next);
+    if (reduced || Math.abs(next - targetPosition.get()) > 1.1) camera.jump(next);
     targetPosition.set(next);
     window.scrollTo({ top: document.querySelectorAll('.scroll-stop')[next].offsetTop, behavior: 'instant' });
   }, [camera, targetPosition, reduced]);
@@ -46,7 +46,6 @@ export default function useStoryboard(reduced) {
     };
     const onScroll = () => {
       clearTimeout(timer);
-      const height = stride();
       const value = clamp(window.scrollY / height);
       const nearest = Math.round(value);
       if (Math.abs(value - nearest) * height < 1) {
@@ -54,7 +53,7 @@ export default function useStoryboard(reduced) {
         targetPosition.set(nearest);
       } else {
         targetPosition.set(value);
-        timer = setTimeout(settle, 230);
+        timer = setTimeout(settle, 95);
       }
       setIndex(nearest);
     };
@@ -62,7 +61,7 @@ export default function useStoryboard(reduced) {
     const end = () => {
       touching = false;
       clearTimeout(timer);
-      timer = setTimeout(settle, 230);
+      timer = setTimeout(settle, 95);
     };
     const pause = () => setPlaying(false);
     let height = stride();

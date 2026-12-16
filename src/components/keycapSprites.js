@@ -18,7 +18,17 @@ export function spriteRenderer(canvas, caps, redraw) {
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(-roll * t);
-      ctx.drawImage(atlas, index * 320, t < .48 ? 0 : 320, 320, 320, -side / 2, -side / 2, side, side);
+      // Blend the baked poses in both directions while the key turns.
+      const fraction = Math.max(0, Math.min(1, (t - .33) / .3));
+      const blend = fraction * fraction * (3 - 2 * fraction);
+      if (blend < 1) {
+        ctx.globalAlpha = 1 - blend;
+        ctx.drawImage(atlas, index * 320, 0, 320, 320, -side / 2, -side / 2, side, side);
+      }
+      if (blend > 0) {
+        ctx.globalAlpha = blend;
+        ctx.drawImage(atlas, index * 320, 320, 320, 320, -side / 2, -side / 2, side, side);
+      }
       ctx.restore();
     },
     render() {},

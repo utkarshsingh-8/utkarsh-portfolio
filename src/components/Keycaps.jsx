@@ -1,5 +1,5 @@
 import { keyClick } from './keySound';
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { spriteRenderer } from './keycapSprites';
 
 // Poses are authored on the reference's 1600 × 1200 stage. The avatar already
@@ -28,7 +28,7 @@ export default function Keycaps({ createKeycaps = spriteRenderer, progress = 0, 
   const state = useRef({ progress, departure, reduced });
   const redraw = useRef(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     state.current = { progress, departure, reduced };
     redraw.current?.();
   }, [progress, departure, reduced]);
@@ -49,18 +49,14 @@ export default function Keycaps({ createKeycaps = spriteRenderer, progress = 0, 
     function paint(now) {
       frame = 0;
       const { progress, reduced, departure } = state.current;
-      // Limit idle drift on small screens, leaving presses and assembly at full rate.
-      if (lightweight && !reduced && progress === 0 && !departure && now - lastPaint < 31
-        && !keys.some(key => now - key.press < 300)) {
-        schedule();
-        return;
-      }
+      // Keep pointer easing consistent across refresh rates.
+      const follow = 1 - Math.exp(-Math.max(0, now - lastPaint) / 145);
       lastPaint = now;
       const time = reduced ? 0 : (now - start) / 1000;
-      let moving = !reduced && progress < 1;
+      let moving = !reduced && progress === 0;
       const out = smooth(departure);
-      pointer.x = mix(pointer.x, target.x, .10);
-      pointer.y = mix(pointer.y, target.y, .10);
+      pointer.x = mix(pointer.x, target.x, follow);
+      pointer.y = mix(pointer.y, target.y, follow);
       keys.forEach((key, index) => {
         const { start, arc, delay } = caps[index];
         const [fx, fy, fs, pitch, yaw, roll] = start;
@@ -150,7 +146,12 @@ export default function Keycaps({ createKeycaps = spriteRenderer, progress = 0, 
     window.addEventListener('pointermove', point);
     window.addEventListener('pointerdown', point);
     window.addEventListener('keydown', pressLetter);
-    redraw.current = schedule;
+    // Commit the key positions alongside the avatar, without waiting another frame.
+    redraw.current = () => {
+      if (!visible) return;
+      cancelAnimationFrame(frame);
+      paint(performance.now());
+    };
     schedule();
     return () => {
       redraw.current = null;
