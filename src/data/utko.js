@@ -1,7 +1,9 @@
+import { cellogen } from './cellogen.js';
 import { email, github, linkedin, projects } from './portfolio.js';
 
 // Shared by the model prompt, suggested questions and local portfolio search.
 export const topics = {
+  designs: ['Which products did he design at Cellogen?', /vcurx|car atlas|cellogen erp|biotech|gene therapy|cellogen.*project|design.*cellogen/, 'His Cellogen design portfolio includes ' + cellogen.map(p => p.name + (p.url ? '' : ' (coming soon)')).join(', ') + '. Select Cellogen on the timeline to explore them.'],
   intro: ['Who is Utkarsh?', /who is utkarsh|about (him|utkarsh)|introduce|kaun|summary|overview|tell me about yourself/, 'Utkarsh Singh is an AI engineer based in Greater Noida. He builds medical AI at Cellogen Therapeutics and previously worked on backend systems for food delivery and events. Want to explore his AI work or his backend experience?'],
   hire: ['Why hire him?', /hire|good fit|strength|why utkarsh|stand out|recruit/, 'He can take a model from retrieval experiments to a working API. At Cellogen he built separate search pipelines for three audiences and deployed inference on GPUs. His earlier work on database performance helps when those systems need to scale.'],
   medical: ['What did he build at Cellogen?', /cellogen|car[ -]?t\b|medical|biomed|current|currently|abhi|kaam|what does he do/, 'At Cellogen Therapeutics in Noida, Utkarsh has worked as an AI Engineer since March 2026. He built a CAR-T therapy platform where patients, clinicians and researchers each get their own search pipeline and prompts.'],
@@ -30,7 +32,7 @@ export const topics = {
 };
 const next = {
   intro: ['experience','projects','skills'], hire: ['results','availability','contact'],
-  medical: ['architecture','results','evaluation'], architecture: ['results','serving','evaluation'],
+  medical: ['designs','architecture','results','evaluation'], architecture: ['results','serving','evaluation'],
   projects: ['medical','memory','code','serving','commerce','evaluation'],
   memory: ['evaluation','code','serving'], code: ['memory','serving','github'],
   backend: ['events','commerce','skills'], experience: ['medical','backend','education'],

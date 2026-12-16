@@ -1,3 +1,4 @@
+import Cellogen from './Cellogen';
 import Utko from './Utko';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useMotionValueEvent, MotionConfig, useReducedMotion } from 'framer-motion';
@@ -87,6 +88,7 @@ function Scenes({ camera, index, reduced, seek, go, pause, setDialog }) {
           {id === 'about' && <About />}
           {(id === 'craft' || id === 'ai') && <Craft ai={id === 'ai'} {...{step, jump}} />}
           {id === 'projects' && <Work {...{step, position: local, jump}} onDetails={item => { pause(); setDialog(item); }} />}
+          {id === 'cellogen' && <Cellogen />}
           {id === 'experience' && <Path {...{step, position: local, jump}} />}
           {id === 'contact' && <Contact open={() => { pause(); setDialog('contact'); }} />}
           </section>

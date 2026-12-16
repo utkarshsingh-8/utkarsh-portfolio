@@ -6,6 +6,7 @@ export const chapters = [
   { id: 'craft', name: 'Craft', start: 13, durations: [2.2, 1.2, 1.3] },
   { id: 'ai', name: 'AI', start: 20.4, durations: [1.8, .85, .85, .85, .85, 1.2] },
   { id: 'projects', name: 'Work', start: 29.6, durations: [3.3, 3.2, 3.3] },
+  { id: 'cellogen', name: 'Cellogen', start: 37.5, durations: [7] },
   { id: 'experience', name: 'Path', start: 45.2, durations: [1.8, 1.45, 1.45, 1.45] },
   { id: 'contact', name: 'Contact', start: 53.8, durations: [4.0] },
 ];
